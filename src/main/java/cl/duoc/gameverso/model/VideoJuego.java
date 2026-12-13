@@ -2,13 +2,11 @@ package cl.duoc.gameverso.model;
 
 public abstract class VideoJuego implements Calculable {
 
-    public static final String ESTADO_INICIAL = "Ingresado";
-    public static final int PRECIO_MINIMO = 1000;
-    public static final int PRECIO_MAXIMO = 10000000;
+    public static final String estado_inicial = "Ingresado";
+    public static final int precio_minimo = 1000;
+    public static final int precio_maximo = 10000000;
 
-    private static final int NOMBRE_MAXIMO = 100;
-
-    private static final String MENSAJE_CODIGO = "El código debe tener 3 letras de A a Z y 3 números, por ejemplo ZEL001.";
+    private static final int nombre_maximo = 100;
 
     private int id;
     private final String codigo;
@@ -18,10 +16,9 @@ public abstract class VideoJuego implements Calculable {
     private Plataforma plataforma;
     private Cliente cliente;
 
-    protected VideoJuego(String codigo, String nombre, int precio,
-                         Plataforma plataforma, Cliente cliente) {
+    protected VideoJuego(String codigo, String nombre, int precio, Plataforma plataforma, Cliente cliente) {
         this.codigo = validarCodigo(codigo);
-        this.estado = ESTADO_INICIAL;
+        this.estado = estado_inicial;
         setNombre(nombre);
         setPrecio(precio);
         setPlataforma(plataforma);
@@ -51,20 +48,20 @@ public abstract class VideoJuego implements Calculable {
         String texto = codigo.trim().toUpperCase();
 
         if (texto.length() != 6) {
-            throw new IllegalArgumentException(MENSAJE_CODIGO);
+            throw new IllegalArgumentException("El código debe tener 3 letras de A a Z y 3 números, por ejemplo ZEL001");
         }
 
         for (int i = 0; i < 3; i++) {
             char letra = texto.charAt(i);
             if (letra < 'A' || letra > 'Z') {
-                throw new IllegalArgumentException(MENSAJE_CODIGO);
+                throw new IllegalArgumentException("El código debe tener 3 letras de A a Z y 3 números, por ejemplo ZEL001");
             }
         }
 
         for (int i = 3; i < 6; i++) {
             char numero = texto.charAt(i);
             if (numero < '0' || numero > '9') {
-                throw new IllegalArgumentException(MENSAJE_CODIGO);
+                throw new IllegalArgumentException("El código debe tener 3 letras de A a Z y 3 números, por ejemplo ZEL001");
             }
         }
 
@@ -81,8 +78,8 @@ public abstract class VideoJuego implements Calculable {
         }
 
         String texto = nombre.trim();
-        if (texto.length() > NOMBRE_MAXIMO) {
-            throw new IllegalArgumentException("El nombre no puede superar los " + NOMBRE_MAXIMO + " caracteres.");
+        if (texto.length() > nombre_maximo) {
+            throw new IllegalArgumentException("El nombre no puede superar los " + nombre_maximo + " caracteres.");
         }
         this.nombre = texto;
     }
@@ -92,7 +89,7 @@ public abstract class VideoJuego implements Calculable {
     }
 
     public void setPrecio(int precio) {
-        if (precio < PRECIO_MINIMO || precio > PRECIO_MAXIMO) {
+        if (precio < precio_minimo || precio > precio_maximo) {
             throw new IllegalArgumentException("El precio debe estar entre $1.000 y $10.000.000.");
         }
         this.precio = precio;

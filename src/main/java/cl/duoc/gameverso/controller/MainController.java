@@ -194,7 +194,7 @@ public class MainController {
     }
 
     private String colorEstado(String estado) {
-        if (VideoJuego.ESTADO_INICIAL.equals(estado)) {
+        if (VideoJuego.estado_inicial.equals(estado)) {
             return "#F6E3A7";
         }
         if ("Disponible".equals(estado)) {

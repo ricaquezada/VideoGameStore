@@ -63,8 +63,8 @@ public class FormularioController {
                 actualizarEtiquetaDetalle(actual));
 
         cmbEstado.setItems(FXCollections.observableArrayList(
-                VideoJuego.ESTADO_INICIAL, "Disponible", "Vendido"));
-        cmbEstado.setValue(VideoJuego.ESTADO_INICIAL);
+                VideoJuego.estado_inicial, "Disponible", "Vendido"));
+        cmbEstado.setValue(VideoJuego.estado_inicial);
         cmbEstado.setDisable(true);
 
         cmbCondicion.setItems(FXCollections.observableArrayList("Nuevo", "Usado"));
@@ -132,7 +132,7 @@ public class FormularioController {
         try{
             VideoJuego juego = leerFormulario();
             if(juegoEditado == null){
-                juego.setEstado(VideoJuego.ESTADO_INICIAL);
+                juego.setEstado(VideoJuego.estado_inicial);
                 repository.agregar(juego);
             }else{
                 juego.setId(juegoEditado.getId());
@@ -217,7 +217,7 @@ public class FormularioController {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("El precio debe ser un número entero, por ejemplo 1000.");
         }
-        if (precio < VideoJuego.PRECIO_MINIMO || precio > VideoJuego.PRECIO_MAXIMO) {
+        if (precio < VideoJuego.precio_minimo || precio > VideoJuego.precio_maximo) {
             throw new IllegalArgumentException("El precio debe estar entre $1.000 y $10.000.000.");
         }
 
@@ -261,7 +261,7 @@ public class FormularioController {
             }catch(NumberFormatException e){
                 throw new IllegalArgumentException("El tamaño de descarga debe ser un número decimal, por ejemplo 45.5.");
             }
-            if (tamano < JuegoDigital.TAMANO_MINIMO || tamano > JuegoDigital.TAMANO_MAXIMO) {
+            if (tamano < JuegoDigital.tamanno_minimo || tamano > JuegoDigital.tamanno_maximo) {
                 throw new IllegalArgumentException("El tamaño de descarga debe estar entre 0.1 y 500 GB.");
             }
 

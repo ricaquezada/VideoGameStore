@@ -2,8 +2,8 @@ package cl.duoc.gameverso.model;
 
 public class JuegoDigital extends VideoJuego {
 
-    public static final double TAMANO_MINIMO = 0.1;
-    public static final double TAMANO_MAXIMO = 500.0;
+    public static final double tamanno_minimo = 0.1;
+    public static final double tamanno_maximo = 500.0;
 
     private double tamannoDescarga;
     private String tiendaDigital;
@@ -20,7 +20,7 @@ public class JuegoDigital extends VideoJuego {
     }
 
     public void setTamannoDescarga(double tamannoDescarga) {
-        if (!(tamannoDescarga >= TAMANO_MINIMO && tamannoDescarga <= TAMANO_MAXIMO)) {
+        if (!(tamannoDescarga >= tamanno_minimo && tamannoDescarga <= tamanno_maximo)) {
             throw new IllegalArgumentException(
                     "El tamaño de descarga debe estar entre 0.1 y 500 GB.");
         }

@@ -1,14 +1,10 @@
 package cl.duoc.gameverso.model;
 
-/**
- * Cliente de la tienda. Es la entidad relacionada con los videojuegos:
- * un cliente puede tener varios videojuegos registrados.
- */
 public class Cliente {
 
-    private static final int RUT_MAXIMO = 20;
-    private static final int NOMBRE_MAXIMO = 80;
-    private static final int CORREO_MAXIMO = 100;
+    private static final int rut_maximo = 20;
+    private static final int nombre_maximo = 80;
+    private static final int correo_maximo = 100;
 
     private int id;
     private String rut;
@@ -50,9 +46,9 @@ public class Cliente {
         }
 
         String texto = rut.trim();
-        if (texto.length() > RUT_MAXIMO) {
+        if (texto.length() > rut_maximo) {
             throw new IllegalArgumentException(
-                    "El RUT no puede superar los " + RUT_MAXIMO + " caracteres.");
+                    "El RUT no puede superar los " + rut_maximo + " caracteres.");
         }
         this.rut = texto;
     }
@@ -67,9 +63,9 @@ public class Cliente {
         }
 
         String texto = nombre.trim();
-        if (texto.length() > NOMBRE_MAXIMO) {
+        if (texto.length() > nombre_maximo) {
             throw new IllegalArgumentException(
-                    "El nombre del cliente no puede superar los " + NOMBRE_MAXIMO + " caracteres.");
+                    "El nombre del cliente no puede superar los " + nombre_maximo + " caracteres.");
         }
         this.nombre = texto;
     }
@@ -84,9 +80,9 @@ public class Cliente {
         }
 
         String limpio = correo.trim();
-        if (limpio.length() > CORREO_MAXIMO) {
+        if (limpio.length() > correo_maximo) {
             throw new IllegalArgumentException(
-                    "El correo no puede superar los " + CORREO_MAXIMO + " caracteres.");
+                    "El correo no puede superar los " + correo_maximo + " caracteres.");
         }
 
         int arroba = limpio.indexOf('@');
