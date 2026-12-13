@@ -1,0 +1,144 @@
+/* Hoja de estilos de VideoGameStore: tema azul con blanco. */
+
+.root {
+    -fx-font-family: "System";
+    -fx-background-color: #EAF3FB;
+}
+
+/* ---------- Menú y barra de búsqueda ---------- */
+
+.menu-bar {
+    -fx-background-color: #2F5F8F;
+}
+
+.menu-bar .label {
+    -fx-text-fill: white;
+}
+
+.menu-item .label {
+    -fx-text-fill: #1B1B1B;
+}
+
+#barraBusqueda {
+    -fx-background-color: white;
+    -fx-border-color: #C7DAEC;
+    -fx-border-width: 0 0 1 0;
+}
+
+#lblBuscar {
+    -fx-text-fill: #244C73;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Etiquetas ---------- */
+
+.label {
+    -fx-text-fill: #244C73;
+}
+
+#lblTituloFormulario {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Botones ---------- */
+
+.button {
+    -fx-background-color: #2F5F8F;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #244C73;
+}
+
+.button:pressed {
+    -fx-background-color: #1C3D5E;
+}
+
+.button:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* ---------- Campos de texto y listas ---------- */
+
+.text-field,
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #B9CFE2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #2F5F8F;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #2F5F8F;
+}
+
+.check-box {
+    -fx-text-fill: #244C73;
+}
+
+/* ---------- Tabla principal ---------- */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #C7DAEC;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #2F5F8F;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: white;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #1B1B1B;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #244C73;
+}
+
+/* ---------- Mensajes ---------- */
+
+#lblMensaje {
+    -fx-background-color: #2F5F8F;
+    -fx-text-fill: white;
+    -fx-padding: 8;
+}
+
+/* ---------- Ventanas secundarias ---------- */
+
+.ventana-secundaria {
+    -fx-background-color: white;
+    -fx-padding: 10;
+}
+
+.ventana-secundaria .label {
+    -fx-text-fill: #244C73;
+}
+
+#lblMensajeCliente,
+#lblMensajeFormulario {
+    -fx-wrap-text: true;
+}

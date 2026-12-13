@@ -14,6 +14,7 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.gameverso.controller.FormularioController"
+      styleClass="ventana-secundaria"
       prefWidth="430" spacing="10">
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>

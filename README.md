@@ -13,6 +13,7 @@ Cada videojuego queda asociado a un cliente. Los datos de ejemplo son ficticios 
 - Ver el detalle de un videojuego.
 - Seleccionar el cliente de cada videojuego desde un `ComboBox`.
 - Registrar un cliente nuevo con el botón **Nuevo cliente**.
+- Todas las vistas usan la hoja de estilos propia `styles.css`.
 - Persistencia en MySQL mediante `PreparedStatement` y parámetros.
 
 ## Tipos de videojuego y precios
@@ -137,6 +138,14 @@ src/main/java/cl/duoc/gameverso/
 │   ├── Calculable.java
 │   └── Reservable.java
 └── repository/VideoJuegoRepository.java
+
+src/main/resources/cl/duoc/gameverso/
+├── view/
+│   ├── MainView.fxml
+│   ├── FormularioView.fxml
+│   ├── ClienteView.fxml
+│   └── DetalleView.fxml
+└── css/styles.css
 ```
 
 ## Documentación

@@ -1,5 +1,7 @@
 package cl.duoc.gameverso;
 
+import cl.duoc.gameverso.util.Tema;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -13,7 +15,9 @@ public class App extends Application {
         Parent root = FXMLLoader.load(
                 getClass().getResource("/cl/duoc/gameverso/view/MainView.fxml"));
         stage.setTitle("VideoGameStore - Tienda de videojuegos");
-        stage.setScene(new Scene(root, 1160, 680));
+        Scene escena = new Scene(root, 1160, 680);
+        Tema.aplicarHojaEstilos(escena);
+        stage.setScene(escena);
         stage.show();
     }
 

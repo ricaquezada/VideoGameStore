@@ -159,15 +159,17 @@ public class FormularioController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/cl/duoc/gameverso/view/ClienteView.fxml"));
             Parent root = loader.load();
-            Tema.aplicarVentanaSecundaria(root);
 
             ClienteController controller = loader.getController();
             controller.configurar(repository);
 
+            Scene escena = new Scene(root);
+            Tema.aplicarHojaEstilos(escena);
+
             Stage ventana = new Stage();
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setTitle("Nuevo cliente");
-            ventana.setScene(new Scene(root));
+            ventana.setScene(escena);
             ventana.showAndWait();
 
             Cliente creado = controller.getClienteCreado();

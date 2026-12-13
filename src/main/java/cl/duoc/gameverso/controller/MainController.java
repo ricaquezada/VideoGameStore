@@ -10,7 +10,6 @@ import cl.duoc.gameverso.repository.VideoJuegoRepository;
 import cl.duoc.gameverso.util.EstiloPlataforma;
 import cl.duoc.gameverso.util.Tema;
 
-import javafx.application.Platform;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -23,13 +22,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
-import javafx.scene.control.MenuBar;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -51,9 +47,6 @@ public class MainController {
     @FXML private TableColumn<VideoJuego, Integer> colPrecio;
     @FXML private TableColumn<VideoJuego, Integer> colPrecioFinal;
 
-    @FXML private MenuBar menuBar;
-    @FXML private HBox barraBusqueda;
-    @FXML private Label lblBuscar;
     @FXML private Label lblMensaje;
 
     private final VideoJuegoRepository repository =
@@ -109,26 +102,6 @@ public class MainController {
         });
 
         cargarDatos();
-
-        Platform.runLater(this::aplicarTema);
-    }
-
-    private void aplicarTema() {
-        if (tblJuegos.getScene() == null) {
-            return;
-        }
-
-        Parent raiz = tblJuegos.getScene().getRoot();
-        if (raiz instanceof Region region) {
-            Tema.aplicarFondoVentana(region);
-        }
-
-        Tema.aplicarMenu(menuBar);
-        Tema.aplicarBarraBusqueda(barraBusqueda, lblBuscar);
-        Tema.aplicarTabla(tblJuegos);
-        Tema.aplicarBotones(raiz);
-        Tema.aplicarCamposTexto(raiz);
-        Tema.aplicarEtiquetaMensaje(lblMensaje);
     }
 
     private void actualizarColorFila(TableRow<VideoJuego> fila) {
@@ -207,7 +180,6 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/cl/duoc/gameverso/view/FormularioView.fxml"));
             Parent root = loader.load();
-            Tema.aplicarVentanaSecundaria(root);
 
             FormularioController controller = loader.getController();
             controller.configurar(repository);
@@ -215,10 +187,13 @@ public class MainController {
                 controller.configurarEdicion(juego);
             }
 
+            Scene escena = new Scene(root);
+            Tema.aplicarHojaEstilos(escena);
+
             Stage ventana = new Stage();
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setTitle(juego == null ? "Nuevo videojuego" : "Editar videojuego");
-            ventana.setScene(new Scene(root));
+            ventana.setScene(escena);
             ventana.showAndWait();
 
             if (controller.isGuardado()) {
@@ -290,15 +265,17 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/cl/duoc/gameverso/view/DetalleView.fxml"));
             Parent root = loader.load();
-            Tema.aplicarVentanaSecundaria(root);
 
             DetalleController controller = loader.getController();
             controller.mostrar(juego);
 
+            Scene escena = new Scene(root);
+            Tema.aplicarHojaEstilos(escena);
+
             Stage ventana = new Stage();
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setTitle("Detalle del videojuego");
-            ventana.setScene(new Scene(root));
+            ventana.setScene(escena);
             ventana.showAndWait();
         } catch (IOException e) {
             mostrarError("No se pudo abrir la ventana de detalle.");
