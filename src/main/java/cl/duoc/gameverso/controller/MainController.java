@@ -28,7 +28,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -77,7 +76,20 @@ public class MainController {
             @Override
             protected void updateItem(String estado, boolean vacia) {
                 super.updateItem(estado, vacia);
-                if (vacia || estado == null) {
+                pintarEstado(estado, vacia);
+            }
+
+            @Override
+            public void updateIndex(int indice) {
+                super.updateIndex(indice);
+                if (indice < 0) {
+                    pintarEstado(null, true);
+                }
+            }
+
+            private void pintarEstado(String estado, boolean vacia) {
+                TableRow<VideoJuego> fila = getTableRow();
+                if (vacia || estado == null || fila == null || fila.getItem() == null) {
                     setText(null);
                     setStyle("");
                     return;
@@ -110,11 +122,6 @@ public class MainController {
                 }
             };
 
-            fila.selectedProperty().addListener((obs, anterior, actual) ->
-                    actualizarColorFila(fila));
-            fila.hoverProperty().addListener((obs, anterior, actual) ->
-                    actualizarColorFila(fila));
-
             fila.setOnMouseClicked(evento -> {
                 if (evento.getClickCount() == 2 && !fila.isEmpty()) {
                     abrirDetalleDe(fila.getItem());
@@ -127,25 +134,17 @@ public class MainController {
     }
 
     private void actualizarColorFila(TableRow<VideoJuego> fila) {
+        fila.getStyleClass().removeAll("fila-xbox", "fila-switch", "fila-ps5", "fila-pc");
+
         VideoJuego juego = fila.getItem();
         if (juego == null) {
-            fila.setBackground(null);
             return;
         }
 
-        Color color = EstiloPlataforma.colorDe(juego.getPlataforma());
-        if (color == null) {
-            fila.setBackground(null);
-            return;
+        String clase = EstiloPlataforma.claseDe(juego.getPlataforma());
+        if (clase != null) {
+            fila.getStyleClass().add(clase);
         }
-
-        if (fila.isSelected()) {
-            color = EstiloPlataforma.colorSeleccionado(color);
-        } else if (fila.isHover()) {
-            color = EstiloPlataforma.colorHover(color);
-        }
-
-        fila.setBackground(Tema.fondo(color));
     }
 
     private void cargarDatos() {

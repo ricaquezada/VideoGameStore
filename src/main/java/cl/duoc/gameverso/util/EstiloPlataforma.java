@@ -41,12 +41,24 @@ public final class EstiloPlataforma {
         return null;
     }
 
-    public static Color colorHover(Color color) {
-        return color == null ? null : color.deriveColor(0, 1, 0.90, 1);
-    }
-
-    public static Color colorSeleccionado(Color color) {
-        return color == null ? null : color.deriveColor(0, 1, 0.55, 1);
+    /**
+     * @return la clase CSS que pinta la fila de la tabla según la plataforma.
+     */
+    public static String claseDe(Plataforma plataforma) {
+        Color color = colorDe(plataforma);
+        if (color == null) {
+            return null;
+        }
+        if (color.equals(XBOX)) {
+            return "fila-xbox";
+        }
+        if (color.equals(SWITCH)) {
+            return "fila-switch";
+        }
+        if (color.equals(PS5)) {
+            return "fila-ps5";
+        }
+        return "fila-pc";
     }
 
     private static String normalizar(String texto) {

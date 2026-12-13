@@ -107,12 +107,34 @@
     -fx-background-color: white;
 }
 
+/* Color fijo por plataforma: no cambia al pasar el mouse ni al seleccionar. */
+.table-view .table-row-cell.fila-xbox {
+    -fx-background-color: #9FDBA0;
+}
+
+.table-view .table-row-cell.fila-switch {
+    -fx-background-color: #F6A7A2;
+}
+
+.table-view .table-row-cell.fila-ps5 {
+    -fx-background-color: #A8CFEA;
+}
+
+.table-view .table-row-cell.fila-pc {
+    -fx-background-color: #F6E3A7;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-border-color: #2F5F8F;
+    -fx-border-width: 2;
+}
+
 .table-view .table-cell {
     -fx-text-fill: #1B1B1B;
 }
 
 .table-view .table-row-cell:selected .table-cell {
-    -fx-text-fill: white;
+    -fx-text-fill: #1B1B1B;
 }
 
 .table-view .placeholder .label {
