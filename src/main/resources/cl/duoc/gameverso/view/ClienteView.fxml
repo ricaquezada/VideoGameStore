@@ -26,11 +26,11 @@
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
         <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-        <TextField fx:id="txtRut" promptText="12.345.678-9" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtRut" promptText="11.111.111-1" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
         <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
         <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
         <Label text="Correo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-        <TextField fx:id="txtCorreo" promptText="nombre@correo.cl" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtCorreo" promptText="nombre@example.com" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
     </GridPane>
 
     <Label fx:id="lblMensajeCliente" text="Completa los datos del cliente." wrapText="true"/>

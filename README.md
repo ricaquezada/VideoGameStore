@@ -2,7 +2,7 @@
 
 Aplicación de escritorio para administrar una tienda de videojuegos. Está hecha con **JavaFX**, arquitectura **MVC**, patrón **DAO/Repository** y base de datos **MySQL**.
 
-El proyecto mantiene el CRUD simple de la primera versión de GameVerso y agrega el registro de **clientes**. Cada videojuego queda asociado a un cliente.
+Cada videojuego queda asociado a un cliente. Los datos de ejemplo son ficticios y la aplicación no consume servicios externos: toda la información se guarda en MySQL.
 
 ## Funcionalidades
 
@@ -62,9 +62,15 @@ Los datos se validan en el modelo antes de llegar a la base de datos. Si un valo
 | Estado | Lista cerrada: `Ingresado`, `Disponible` o `Vendido`. |
 | Cliente: RUT | Obligatorio, máximo 20 caracteres y único. |
 | Cliente: nombre | Obligatorio, máximo 80 caracteres. |
-| Cliente: correo | Obligatorio, con formato `nombre@correo.cl`, máximo 100 caracteres. |
+| Cliente: correo | Obligatorio, con formato `nombre@example.com`, máximo 100 caracteres. |
 
 Las tablas `videojuego` y `cliente` repiten los rangos y las listas con restricciones `CHECK`, para que la base de datos también rechace datos inválidos. Los códigos y RUT duplicados se informan con un mensaje específico.
+
+## Datos ficticios y caso original
+
+- Los clientes, RUT, correos y registros de ejemplo son inventados. Los correos usan el dominio reservado `example.com`.
+- La aplicación no consume servicios externos ni API: solo se conecta a la base MySQL local.
+- El caso es una tienda de videojuegos propuesta por la pareja para esta evaluación. No es el caso de referencia (Taller Mecánico MotorSur) ni un caso trabajado como ejemplo en clases o en una evaluación anterior.
 
 ## Diseño orientado a objetos
 

@@ -95,7 +95,7 @@ public class Cliente {
                 || ultimoPunto <= arroba + 1 || ultimoPunto == limpio.length() - 1
                 || limpio.contains(" ")) {
             throw new IllegalArgumentException(
-                    "El correo debe tener un formato válido, por ejemplo nombre@correo.cl.");
+                    "El correo debe tener un formato válido, por ejemplo nombre@example.com.");
         }
         this.correo = limpio;
     }

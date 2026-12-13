@@ -92,8 +92,8 @@ INSERT INTO plataforma (nombre) VALUES ('PS5');
 INSERT INTO plataforma (nombre) VALUES ('XBOX');
 INSERT INTO plataforma (nombre) VALUES ('SWITCH');
 
-INSERT INTO cliente (rut, nombre, correo) VALUES ('12.345.678-9', 'Ana Pérez', 'ana.perez@correo.cl');
-INSERT INTO cliente (rut, nombre, correo) VALUES ('9.876.543-2', 'Luis Soto', 'luis.soto@correo.cl');
+INSERT INTO cliente (rut, nombre, correo) VALUES ('11.111.111-1', 'Cliente Demo Uno', 'cliente.demo1@example.com');
+INSERT INTO cliente (rut, nombre, correo) VALUES ('22.222.222-2', 'Cliente Demo Dos', 'cliente.demo2@example.com');
 
 INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, estado, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
 VALUES (4, 1, 'ZEL001', 'The Legend of Zelda: Tears of the Kingdom', 59990, 1, 'Disponible', 'Nuevo', NULL, NULL, NULL, 'Español', NULL);
