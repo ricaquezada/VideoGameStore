@@ -37,6 +37,13 @@ public class VideoJuegoRepository {
     }
 
     public void agregar(VideoJuego juego) throws PersitenciaException {
+        for (VideoJuego existente : videoJuegos) {
+            if (existente.getCodigo().equals(juego.getCodigo())) {
+                throw new IllegalArgumentException(
+                        "Ya existe un videojuego con el código " + juego.getCodigo()
+                                + ". Usa otro código.");
+            }
+        }
         dao.insertar(juego);
         cargar();
     }

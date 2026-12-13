@@ -12,7 +12,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -200,14 +199,6 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 throw new PersitenciaException("No se pudo insertar el videojuego");
             }
 
-        }catch(SQLIntegrityConstraintViolationException e) {
-            if(e.getErrorCode() == 1062) {
-                throw new PersitenciaException(
-                        "Ya existe un videojuego con el código " + juego.getCodigo()
-                                + ". Usa otro código.", e);
-            }
-            throw new PersitenciaException(
-                    "No se pudo registrar el videojuego en la base de datos", e);
         } catch (SQLException e) {
             throw new PersitenciaException("No se pudo registrar el videojuego en la base de datos", e);
         } finally {
