@@ -23,6 +23,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -41,6 +42,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class MainController {
 
@@ -297,6 +299,15 @@ public class MainController {
             mostrarError("Selecciona un videojuego de la tabla para eliminarlo.");
             return;
         }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Eliminar videojuego");
+        confirmacion.setHeaderText("¿Eliminar " + seleccionado.getNombre() + "?");
+        confirmacion.setContentText("Esta acción no se puede deshacer.");
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
+            return;
+        }
+
         try {
             repository.eliminar(seleccionado.getId());
             cargarDatos();

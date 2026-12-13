@@ -6,7 +6,7 @@ Cada videojuego queda asociado a un cliente. Los datos de ejemplo son ficticios 
 
 ## Funcionalidades
 
-- Registrar, actualizar, eliminar y listar videojuegos.
+- Registrar, actualizar, eliminar (con confirmación) y listar videojuegos.
 - Buscar por código, nombre, tipo, plataforma, cliente o RUT.
 - Ver el detalle de un videojuego.
 - Seleccionar el cliente de cada videojuego desde un `ComboBox`.
