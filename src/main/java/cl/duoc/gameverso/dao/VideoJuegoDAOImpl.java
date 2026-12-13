@@ -31,15 +31,9 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
         try {
             conexion = ConexionBD.getConnection();
 
-            String sql = "SELECT v.id, v.id_plataforma, v.id_cliente, v.codigo, "
-                    + "v.nombre AS juego_nombre, v.precio, v.id_tipo, v.condicion, "
-                    + "v.tamano_descarga, v.extras, v.reservado, "
-                    + "p.nombre AS plataforma_nombre, "
-                    + "c.rut, c.nombre AS cliente_nombre, c.correo "
-                    + "FROM videojuego v "
-                    + "JOIN plataforma p ON p.id_plataforma = v.id_plataforma "
-                    + "JOIN cliente c ON c.id_cliente = v.id_cliente "
-                    + "ORDER BY v.id";
+            String sql = "SELECT id, id_plataforma, id_cliente, codigo, nombre, precio, "
+                    + "id_tipo, condicion, tamano_descarga, extras, reservado "
+                    + "FROM videojuego ORDER BY id";
 
             sentencia = conexion.prepareStatement(sql);
             resultado = sentencia.executeQuery();
@@ -47,18 +41,14 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             while (resultado.next()) {
                 int tipo = resultado.getInt("id_tipo");
                 String codigo = resultado.getString("codigo");
-                String nombre = resultado.getString("juego_nombre");
+                String nombre = resultado.getString("nombre");
                 int precio = resultado.getInt("precio");
 
-                Plataforma plataforma = new Plataforma(
-                        resultado.getInt("id_plataforma"),
-                        resultado.getString("plataforma_nombre"));
+                Plataforma plataforma = buscarPlataforma(
+                        conexion, resultado.getInt("id_plataforma"));
 
-                Cliente cliente = new Cliente(
-                        resultado.getInt("id_cliente"),
-                        resultado.getString("rut"),
-                        resultado.getString("cliente_nombre"),
-                        resultado.getString("correo"));
+                Cliente cliente = buscarCliente(
+                        conexion, resultado.getInt("id_cliente"));
 
                 VideoJuego juego;
                 if (tipo == 1) {
@@ -325,6 +315,54 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             throw new PersitenciaException("No se pudo registrar el cliente en la base de datos", e);
         } finally {
             cerrar(claves, sentencia, conexion);
+        }
+    }
+
+    private Plataforma buscarPlataforma(Connection conexion, int idPlataforma) throws SQLException {
+
+        String sql = "SELECT nombre FROM plataforma WHERE id_plataforma = ?";
+
+        PreparedStatement sentencia = null;
+        ResultSet resultado = null;
+
+        try {
+            sentencia = conexion.prepareStatement(sql);
+            sentencia.setInt(1, idPlataforma);
+            resultado = sentencia.executeQuery();
+
+            if (resultado.next()) {
+                return new Plataforma(idPlataforma, resultado.getString("nombre"));
+            }
+            return new Plataforma(idPlataforma, "Sin plataforma");
+
+        } finally {
+            cerrar(resultado, sentencia, null);
+        }
+    }
+
+    private Cliente buscarCliente(Connection conexion, int idCliente) throws SQLException {
+
+        String sql = "SELECT rut, nombre, correo FROM cliente WHERE id_cliente = ?";
+
+        PreparedStatement sentencia = null;
+        ResultSet resultado = null;
+
+        try {
+            sentencia = conexion.prepareStatement(sql);
+            sentencia.setInt(1, idCliente);
+            resultado = sentencia.executeQuery();
+
+            if (resultado.next()) {
+                return new Cliente(
+                        idCliente,
+                        resultado.getString("rut"),
+                        resultado.getString("nombre"),
+                        resultado.getString("correo"));
+            }
+            return new Cliente(idCliente, "Sin RUT", "Sin cliente", "sin@correo.cl");
+
+        } finally {
+            cerrar(resultado, sentencia, null);
         }
     }
 
