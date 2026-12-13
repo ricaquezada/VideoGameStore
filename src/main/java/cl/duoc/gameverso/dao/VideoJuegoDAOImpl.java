@@ -18,7 +18,7 @@ import java.util.List;
 public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
     @Override
-    public List<VideoJuego> obtenerTodos() throws PersitenciaException {
+    public List<VideoJuego> obtenerTodos() throws PersistenciaException {
 
         List<VideoJuego> lista = new ArrayList<>();
 
@@ -68,7 +68,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             }
 
         } catch (SQLException e) {
-            throw new PersitenciaException("Error al leer los videojuegos desde la base de datos", e);
+            throw new PersistenciaException("Error al leer los videojuegos desde la base de datos", e);
         } finally {
             cerrar(resultado, sentencia, conexion);
         }
@@ -77,7 +77,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
     }
 
     @Override
-    public List<Plataforma> obtenerPlataformas() throws PersitenciaException {
+    public List<Plataforma> obtenerPlataformas() throws PersistenciaException {
 
         List<Plataforma> plataformas = new ArrayList<>();
 
@@ -100,7 +100,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             }
 
         }catch(SQLException e) {
-            throw new PersitenciaException("Error al leer las plataformas desde la base de datos", e);
+            throw new PersistenciaException("Error al leer las plataformas desde la base de datos", e);
         }finally{
             cerrar(resultado, sentencia, conexion);
         }
@@ -108,7 +108,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
     }
 
     @Override
-    public List<Cliente> obtenerClientes() throws PersitenciaException {
+    public List<Cliente> obtenerClientes() throws PersistenciaException {
 
         List<Cliente> clientes = new ArrayList<>();
 
@@ -133,7 +133,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             }
 
         }catch(SQLException e){
-            throw new PersitenciaException("Error al leer los clientes desde la base de datos", e);
+            throw new PersistenciaException("Error al leer los clientes desde la base de datos", e);
         }finally{
             cerrar(resultado, sentencia, conexion);
         }
@@ -142,7 +142,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
     }
 
     @Override
-    public void insertar(VideoJuego juego) throws PersitenciaException {
+    public void insertar(VideoJuego juego) throws PersistenciaException {
 
         Connection conexion = null;
         PreparedStatement sentencia = null;
@@ -196,18 +196,18 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
             int filas = sentencia.executeUpdate();
             if(filas == 0) {
-                throw new PersitenciaException("No se pudo insertar el videojuego");
+                throw new PersistenciaException("No se pudo insertar el videojuego");
             }
 
         } catch (SQLException e) {
-            throw new PersitenciaException("No se pudo registrar el videojuego en la base de datos", e);
+            throw new PersistenciaException("No se pudo registrar el videojuego en la base de datos", e);
         } finally {
             cerrar(null, sentencia, conexion);
         }
     }
 
     @Override
-    public void actualizar(VideoJuego juego) throws PersitenciaException {
+    public void actualizar(VideoJuego juego) throws PersistenciaException {
 
         Connection conexion = null;
         PreparedStatement sentencia = null;
@@ -262,18 +262,18 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
             int filas = sentencia.executeUpdate();
             if (filas == 0) {
-                throw new PersitenciaException("No existe un videojuego con el id " + juego.getId());
+                throw new PersistenciaException("No existe un videojuego con el id " + juego.getId());
             }
 
         } catch (SQLException e) {
-            throw new PersitenciaException("No se pudo actualizar el videojuego", e);
+            throw new PersistenciaException("No se pudo actualizar el videojuego", e);
         } finally {
             cerrar(null, sentencia, conexion);
         }
     }
 
     @Override
-    public void eliminar(int id) throws PersitenciaException {
+    public void eliminar(int id) throws PersistenciaException {
 
         Connection conexion = null;
         PreparedStatement sentencia = null;
@@ -288,18 +288,18 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
             int filas = sentencia.executeUpdate();
             if (filas == 0) {
-                throw new PersitenciaException("No existe un videojuego con el id " + id);
+                throw new PersistenciaException("No existe un videojuego con el id " + id);
             }
 
         } catch (SQLException e) {
-            throw new PersitenciaException("No se pudo eliminar el videojuego", e);
+            throw new PersistenciaException("No se pudo eliminar el videojuego", e);
         } finally {
             cerrar(null, sentencia, conexion);
         }
     }
 
     @Override
-    public void insertarCliente(Cliente cliente) throws PersitenciaException {
+    public void insertarCliente(Cliente cliente) throws PersistenciaException {
 
         Connection conexion = null;
         PreparedStatement sentencia = null;
@@ -316,10 +316,10 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
             int filas = sentencia.executeUpdate();
             if (filas == 0) {
-                throw new PersitenciaException("No se pudo insertar el cliente");
+                throw new PersistenciaException("No se pudo insertar el cliente");
             }
         } catch (SQLException e) {
-            throw new PersitenciaException("No se pudo registrar el cliente en la base de datos", e);
+            throw new PersistenciaException("No se pudo registrar el cliente en la base de datos", e);
         } finally {
             cerrar(null, sentencia, conexion);
         }

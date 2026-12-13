@@ -23,6 +23,8 @@
                 </padding>
                 <Label fx:id="lblBuscar" text="Buscar:" />
                 <TextField fx:id="txtBuscar" promptText="Nombre, código, tipo, plataforma o cliente..." HBox.hgrow="ALWAYS" />
+                <Label text="Tipo:" />
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="130" />
                 <Button onAction="#agregar" text="Agregar" />
                 <Button onAction="#editar" text="Editar" />
                 <Button onAction="#abrirDetalle" text="Ver detalle" />
@@ -47,6 +49,15 @@
     </center>
 
     <bottom>
-        <Label fx:id="lblMensaje" maxWidth="Infinity" text="Listo." />
+        <VBox>
+            <HBox fx:id="barraIndicadores" alignment="CENTER_LEFT" spacing="24">
+                <padding>
+                    <Insets bottom="8" left="10" right="10" top="8" />
+                </padding>
+                <Label fx:id="lblCantidad" text="Videojuegos: 0" />
+                <Label fx:id="lblTotal" text="Valor total: $0" />
+            </HBox>
+            <Label fx:id="lblMensaje" maxWidth="Infinity" text="Listo." />
+        </VBox>
     </bottom>
 </BorderPane>

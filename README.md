@@ -10,6 +10,9 @@ Cada videojuego queda asociado a un cliente. Los datos de ejemplo son ficticios 
 - Editar el videojuego seleccionado en ese mismo formulario, con el código bloqueado.
 - Eliminar (con confirmación) y listar videojuegos.
 - Buscar por código, nombre, tipo, plataforma, cliente o RUT.
+- Filtrar por tipo (Todos, Físico, Digital, Coleccionista) combinado con la búsqueda.
+- Ver en todo momento la cantidad de videojuegos y la suma de su precio final.
+- Distinguir cada estado en la tabla con un color propio.
 - Ver el detalle de un videojuego.
 - Seleccionar el cliente de cada videojuego desde un `ComboBox`.
 - Registrar un cliente nuevo con el botón **Nuevo cliente**.
@@ -127,7 +130,7 @@ src/main/java/cl/duoc/gameverso/
 ├── dao/
 │   ├── VideoJuegoDAO.java
 │   ├── VideoJuegoDAOImpl.java
-│   └── PersitenciaException.java
+│   └── PersistenciaException.java
 ├── model/
 │   ├── VideoJuego.java
 │   ├── JuegoFisico.java
@@ -137,7 +140,12 @@ src/main/java/cl/duoc/gameverso/
 │   ├── Plataforma.java
 │   ├── Calculable.java
 │   └── Reservable.java
-└── repository/VideoJuegoRepository.java
+├── repository/
+│   └── VideoJuegoRepository.java
+└── util/
+    ├── EstiloPlataforma.java
+    ├── Formato.java
+    └── Tema.java
 
 src/main/resources/cl/duoc/gameverso/
 ├── view/

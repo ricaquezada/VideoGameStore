@@ -1,6 +1,6 @@
 package cl.duoc.gameverso.repository;
 
-import cl.duoc.gameverso.dao.PersitenciaException;
+import cl.duoc.gameverso.dao.PersistenciaException;
 import cl.duoc.gameverso.dao.VideoJuegoDAO;
 import cl.duoc.gameverso.model.Cliente;
 import cl.duoc.gameverso.model.Plataforma;
@@ -19,16 +19,16 @@ public class VideoJuegoRepository {
         this.videoJuegos = new ArrayList<>();
     }
 
-    public void cargar() throws PersitenciaException {
+    public void cargar() throws PersistenciaException {
         videoJuegos.clear();
         videoJuegos.addAll(dao.obtenerTodos());
     }
 
-    public List<Plataforma> obtenerPlataformas() throws PersitenciaException {
+    public List<Plataforma> obtenerPlataformas() throws PersistenciaException {
         return dao.obtenerPlataformas();
     }
 
-    public List<Cliente> obtenerClientes() throws PersitenciaException {
+    public List<Cliente> obtenerClientes() throws PersistenciaException {
         return dao.obtenerClientes();
     }
 
@@ -36,7 +36,7 @@ public class VideoJuegoRepository {
         return new ArrayList<>(videoJuegos);
     }
 
-    public void agregar(VideoJuego juego) throws PersitenciaException {
+    public void agregar(VideoJuego juego) throws PersistenciaException {
         for (VideoJuego existente : videoJuegos) {
             if (existente.getCodigo().equals(juego.getCodigo())) {
                 throw new IllegalArgumentException(
@@ -48,18 +48,18 @@ public class VideoJuegoRepository {
         cargar();
     }
 
-    public void actualizar(VideoJuego juego) throws PersitenciaException {
+    public void actualizar(VideoJuego juego) throws PersistenciaException {
         dao.actualizar(juego);
         cargar();
     }
 
-    public void eliminar(int id) throws PersitenciaException {
+    public void eliminar(int id) throws PersistenciaException {
         dao.eliminar(id);
         cargar();
     }
 
 
-    public void agregarCliente(Cliente cliente) throws PersitenciaException {
+    public void agregarCliente(Cliente cliente) throws PersistenciaException {
         for (Cliente existente : dao.obtenerClientes()) {
             if (existente.getRut().equals(cliente.getRut())) {
                 throw new IllegalArgumentException("Ya existe un cliente con ese RUT");

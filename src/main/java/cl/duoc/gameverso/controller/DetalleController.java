@@ -5,6 +5,7 @@ import cl.duoc.gameverso.model.JuegoDigital;
 import cl.duoc.gameverso.model.JuegoFisico;
 import cl.duoc.gameverso.model.VideoJuego;
 import cl.duoc.gameverso.util.EstiloPlataforma;
+import cl.duoc.gameverso.util.Formato;
 import cl.duoc.gameverso.util.Tema;
 
 import javafx.fxml.FXML;
@@ -36,24 +37,20 @@ public class DetalleController {
         lblTipo.setText(juego.getTipo());
         lblEstado.setText(juego.getEstado());
         lblPlataforma.setText(juego.getPlataforma().getNombre());
-        Tema.aplicarEtiquetaPlataforma(
-                lblPlataforma, EstiloPlataforma.colorDe(juego.getPlataforma()));
+        Tema.aplicarEtiquetaPlataforma(lblPlataforma, EstiloPlataforma.colorDe(juego.getPlataforma()));
         lblCliente.setText(juego.getCliente().toString());
-        lblPrecio.setText("$" + juego.getPrecio());
-        lblPrecioFinal.setText("$" + juego.calcularPrecioFinal());
+        lblPrecio.setText(Formato.pesos(juego.getPrecio()));
+        lblPrecioFinal.setText(Formato.pesos(juego.calcularPrecioFinal()));
 
-        if (juego instanceof JuegoFisico) {
+        if(juego instanceof JuegoFisico){
             JuegoFisico fisico = (JuegoFisico) juego;
-            lblDetalle.setText("Condición: " + fisico.getCondicion()
-                    + " · Idioma: " + fisico.getIdioma());
-        } else if (juego instanceof JuegoDigital) {
+            lblDetalle.setText("Condición: " + fisico.getCondicion() + "· Idioma: " + fisico.getIdioma());
+        }else if(juego instanceof JuegoDigital) {
             JuegoDigital digital = (JuegoDigital) juego;
-            lblDetalle.setText("Tamaño de descarga: " + digital.getTamannoDescarga()
-                    + " GB · Tienda: " + digital.getTiendaDigital());
-        } else {
+            lblDetalle.setText("Tamaño de descarga: " + digital.getTamannoDescarga() + " GB · Tienda: " + digital.getTiendaDigital());
+        }else{
             JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
-            lblDetalle.setText("Extras: " + coleccion.getExtra()
-                    + (coleccion.isReservado() ? " (reservado)" : " (no reservado)"));
+            lblDetalle.setText("Extras: " + coleccion.getExtra() + (coleccion.isReservado() ? " (reservado)" : " (no reservado)"));
         }
     }
 

@@ -9,23 +9,23 @@ import java.util.List;
 public interface VideoJuegoDAO {
 
     List<VideoJuego> obtenerTodos()
-            throws PersitenciaException;
+            throws PersistenciaException;
 
     List<Plataforma> obtenerPlataformas()
-            throws PersitenciaException;
+            throws PersistenciaException;
 
     List<Cliente> obtenerClientes()
-            throws PersitenciaException;
+            throws PersistenciaException;
 
     void insertar(VideoJuego videoJuego)
-            throws PersitenciaException;
+            throws PersistenciaException;
 
     void actualizar(VideoJuego videoJuego)
-            throws PersitenciaException;
+            throws PersistenciaException;
 
     void eliminar (int id)
-            throws PersitenciaException;
+            throws PersistenciaException;
 
     void insertarCliente(Cliente cliente)
-            throws PersitenciaException;
+            throws PersistenciaException;
 }

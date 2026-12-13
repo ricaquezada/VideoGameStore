@@ -119,6 +119,20 @@
     -fx-text-fill: #244C73;
 }
 
+/* ---------- Indicadores permanentes ---------- */
+
+#barraIndicadores {
+    -fx-background-color: white;
+    -fx-border-color: #C7DAEC;
+    -fx-border-width: 1 0 0 0;
+}
+
+#lblCantidad,
+#lblTotal {
+    -fx-text-fill: #244C73;
+    -fx-font-weight: bold;
+}
+
 /* ---------- Mensajes ---------- */
 
 #lblMensaje {

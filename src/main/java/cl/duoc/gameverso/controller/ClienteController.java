@@ -1,6 +1,6 @@
 package cl.duoc.gameverso.controller;
 
-import cl.duoc.gameverso.dao.PersitenciaException;
+import cl.duoc.gameverso.dao.PersistenciaException;
 import cl.duoc.gameverso.model.Cliente;
 import cl.duoc.gameverso.repository.VideoJuegoRepository;
 
@@ -44,9 +44,9 @@ public class ClienteController {
             clienteCreado = cliente;
             cerrarVentana();
 
-        } catch (IllegalArgumentException e) {
+        }catch(IllegalArgumentException e) {
             mostrarError(e.getMessage());
-        } catch (PersitenciaException e) {
+        }catch(PersistenciaException e) {
             mostrarError("No se pudo guardar el cliente: " + e.getMessage());
         }
     }

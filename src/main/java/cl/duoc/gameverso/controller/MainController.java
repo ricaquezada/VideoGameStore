@@ -1,6 +1,6 @@
 package cl.duoc.gameverso.controller;
 
-import cl.duoc.gameverso.dao.PersitenciaException;
+import cl.duoc.gameverso.dao.PersistenciaException;
 import cl.duoc.gameverso.dao.VideoJuegoDAOImpl;
 import cl.duoc.gameverso.model.JuegoDeColeccion;
 import cl.duoc.gameverso.model.JuegoDigital;
@@ -8,9 +8,9 @@ import cl.duoc.gameverso.model.JuegoFisico;
 import cl.duoc.gameverso.model.VideoJuego;
 import cl.duoc.gameverso.repository.VideoJuegoRepository;
 import cl.duoc.gameverso.util.EstiloPlataforma;
+import cl.duoc.gameverso.util.Formato;
 import cl.duoc.gameverso.util.Tema;
 
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,7 +21,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
@@ -44,13 +46,15 @@ public class MainController {
     @FXML private TableColumn<VideoJuego, String> colEstado;
     @FXML private TableColumn<VideoJuego, String> colPlataforma;
     @FXML private TableColumn<VideoJuego, String> colDetalle;
-    @FXML private TableColumn<VideoJuego, Integer> colPrecio;
-    @FXML private TableColumn<VideoJuego, Integer> colPrecioFinal;
+    @FXML private TableColumn<VideoJuego, String> colPrecio;
+    @FXML private TableColumn<VideoJuego, String> colPrecioFinal;
 
+    @FXML private ComboBox<String> cmbFiltroTipo;
+    @FXML private Label lblCantidad;
+    @FXML private Label lblTotal;
     @FXML private Label lblMensaje;
 
-    private final VideoJuegoRepository repository =
-            new VideoJuegoRepository(new VideoJuegoDAOImpl());
+    private final VideoJuegoRepository repository = new VideoJuegoRepository(new VideoJuegoDAOImpl());
 
     private final ObservableList<VideoJuego> datos = FXCollections.observableArrayList();
     private FilteredList<VideoJuego> filtrados;
@@ -60,24 +64,42 @@ public class MainController {
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colCliente.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getCliente().getNombre()));
-        colEstado.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getEstado()));
-        colPlataforma.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getPlataforma().getNombre()));
+        colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getNombre()));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
+        colPlataforma.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPlataforma().getNombre()));
         colDetalle.setCellValueFactory(c -> new SimpleStringProperty(detalleDe(c.getValue())));
         colPrecio.setCellValueFactory(c ->
-                new SimpleIntegerProperty(c.getValue().getPrecio()).asObject());
+                new SimpleStringProperty(Formato.pesos(c.getValue().getPrecio())));
         colPrecioFinal.setCellValueFactory(c ->
-                new SimpleIntegerProperty(c.getValue().calcularPrecioFinal()).asObject());
+                new SimpleStringProperty(Formato.pesos(c.getValue().calcularPrecioFinal())));
+
+        colEstado.setCellFactory(columna -> new TableCell<>() {
+            @Override
+            protected void updateItem(String estado, boolean vacia) {
+                super.updateItem(estado, vacia);
+                if (vacia || estado == null) {
+                    setText(null);
+                    setStyle("");
+                    return;
+                }
+                setText(estado);
+                setStyle("-fx-background-color: " + colorEstado(estado)
+                        + "; -fx-background-radius: 8; -fx-padding: 2 8;"
+                        + " -fx-font-weight: bold; -fx-text-fill: #1B1B1B;"
+                        + " -fx-alignment: CENTER;");
+            }
+        });
 
         tblJuegos.setPlaceholder(new Label("No hay videojuegos para mostrar."));
 
         filtrados = new FilteredList<>(datos, juego -> true);
         tblJuegos.setItems(filtrados);
 
-        txtBuscar.textProperty().addListener((obs, anterior, actual) -> filtrar(actual));
+        cmbFiltroTipo.setItems(FXCollections.observableArrayList(
+                "Todos", "Fisico", "Digital", "Coleccionista"));
+        cmbFiltroTipo.setValue("Todos");
+        cmbFiltroTipo.valueProperty().addListener((obs, anterior, actual) -> aplicarFiltros());
+        txtBuscar.textProperty().addListener((obs, anterior, actual) -> aplicarFiltros());
 
         tblJuegos.setRowFactory(tabla -> {
             TableRow<VideoJuego> fila = new TableRow<>() {
@@ -130,21 +152,56 @@ public class MainController {
         try {
             repository.cargar();
             datos.setAll(repository.obtenerTodos());
+            actualizarIndicadores();
             mostrarMensaje("Se cargaron " + datos.size() + " videojuegos.");
-        } catch (PersitenciaException e) {
+        } catch (PersistenciaException e) {
             mostrarError("No se pudieron cargar los videojuegos: " + e.getMessage());
         }
     }
 
-    private void filtrar(String texto) {
-        String busqueda = texto == null ? "" : texto.trim().toLowerCase();
-        filtrados.setPredicate(juego -> busqueda.isEmpty()
-                || juego.getNombre().toLowerCase().contains(busqueda)
-                || juego.getCodigo().toLowerCase().contains(busqueda)
-                || juego.getTipo().toLowerCase().contains(busqueda)
-                || juego.getPlataforma().getNombre().toLowerCase().contains(busqueda)
-                || juego.getCliente().getNombre().toLowerCase().contains(busqueda)
-                || juego.getCliente().getRut().toLowerCase().contains(busqueda));
+    private void actualizarIndicadores() {
+        int suma = 0;
+        for (VideoJuego juego : datos) {
+            suma += juego.calcularPrecioFinal();
+        }
+        lblCantidad.setText("Videojuegos: " + datos.size());
+        lblTotal.setText("Valor total: " + Formato.pesos(suma));
+    }
+
+    private void aplicarFiltros() {
+        String busqueda = txtBuscar.getText() == null
+                ? "" : txtBuscar.getText().trim().toLowerCase();
+        String tipo = cmbFiltroTipo.getValue();
+
+        filtrados.setPredicate(juego -> {
+            boolean coincideTipo = tipo == null
+                    || "Todos".equals(tipo)
+                    || juego.getTipo().equals(tipo);
+            if (!coincideTipo) {
+                return false;
+            }
+
+            if (busqueda.isEmpty()) {
+                return true;
+            }
+
+            return juego.getNombre().toLowerCase().contains(busqueda)
+                    || juego.getCodigo().toLowerCase().contains(busqueda)
+                    || juego.getTipo().toLowerCase().contains(busqueda)
+                    || juego.getPlataforma().getNombre().toLowerCase().contains(busqueda)
+                    || juego.getCliente().getNombre().toLowerCase().contains(busqueda)
+                    || juego.getCliente().getRut().toLowerCase().contains(busqueda);
+        });
+    }
+
+    private String colorEstado(String estado) {
+        if (VideoJuego.ESTADO_INICIAL.equals(estado)) {
+            return "#F6E3A7";
+        }
+        if ("Disponible".equals(estado)) {
+            return "#9FDBA0";
+        }
+        return "#F6A7A2";
     }
 
     private String detalleDe(VideoJuego juego) {
@@ -177,8 +234,7 @@ public class MainController {
 
     private void abrirFormulario(VideoJuego juego) {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/cl/duoc/gameverso/view/FormularioView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/gameverso/view/FormularioView.fxml"));
             Parent root = loader.load();
 
             FormularioController controller = loader.getController();
@@ -204,7 +260,7 @@ public class MainController {
             }
         } catch (IOException e) {
             mostrarError("No se pudo abrir la ventana del formulario.");
-        } catch (PersitenciaException e) {
+        } catch (PersistenciaException e) {
             mostrarError("No se pudieron cargar los datos del formulario: " + e.getMessage());
         }
     }
@@ -229,7 +285,7 @@ public class MainController {
             repository.eliminar(seleccionado.getId());
             cargarDatos();
             mostrarMensaje("Videojuego eliminado correctamente.");
-        } catch (PersitenciaException e) {
+        } catch (PersistenciaException e) {
             mostrarError("No se pudo eliminar el videojuego: " + e.getMessage());
         }
     }
