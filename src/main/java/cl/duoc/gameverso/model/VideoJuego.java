@@ -140,7 +140,7 @@ public abstract class VideoJuego implements Calculable {
 
     public abstract String getTipo();
 
-    public int calculaPrecioFinal(int cantidad){
+    public int calcularPrecioFinal(int cantidad) {
         return calcularPrecioFinal() * cantidad;
     }
 }
