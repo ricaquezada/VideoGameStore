@@ -1,11 +1,10 @@
 package cl.duoc.gameverso.model;
 
-import java.util.Set;
-
 public class JuegoDigital extends VideoJuego {
 
-    private static final Set<String> TIENDAS = Set.of(
-            "Steam", "Epic Games", "PlayStation Store", "Xbox Store", "Nintendo eShop");
+    private static final String[] TIENDAS = {
+            "Steam", "Epic Games", "PlayStation Store", "Xbox Store", "Nintendo eShop"
+    };
 
     private double tamannoDescarga;
     private String tiendaDigital;
@@ -36,8 +35,17 @@ public class JuegoDigital extends VideoJuego {
         if (tiendaDigital == null || tiendaDigital.isBlank()) {
             throw new IllegalArgumentException("La tienda digital no puede estar vacía");
         }
+
         String limpio = tiendaDigital.trim();
-        if (!TIENDAS.contains(limpio)) {
+        boolean valido = false;
+        for (String opcion : TIENDAS) {
+            if (opcion.equals(limpio)) {
+                valido = true;
+                break;
+            }
+        }
+
+        if (!valido) {
             throw new IllegalArgumentException(
                     "La tienda debe ser Steam, Epic Games, PlayStation Store, Xbox Store o Nintendo eShop");
         }

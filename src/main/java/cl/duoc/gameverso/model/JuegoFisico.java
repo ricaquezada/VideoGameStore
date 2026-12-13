@@ -1,13 +1,12 @@
 package cl.duoc.gameverso.model;
 
-import java.util.Set;
-
 public class JuegoFisico extends VideoJuego {
 
     public static final int costo_envio = 2990;
 
-    private static final Set<String> IDIOMAS =
-            Set.of("Español", "Inglés", "Multilenguaje");
+    private static final String[] IDIOMAS = {
+            "Español", "Inglés", "Multilenguaje"
+    };
 
     private String condicion;
     private String idioma;
@@ -38,8 +37,17 @@ public class JuegoFisico extends VideoJuego {
         if (idioma == null || idioma.isBlank()) {
             throw new IllegalArgumentException("El idioma no puede estar vacío");
         }
+
         String limpio = idioma.trim();
-        if (!IDIOMAS.contains(limpio)) {
+        boolean valido = false;
+        for (String opcion : IDIOMAS) {
+            if (opcion.equals(limpio)) {
+                valido = true;
+                break;
+            }
+        }
+
+        if (!valido) {
             throw new IllegalArgumentException(
                     "El idioma debe ser Español, Inglés o Multilenguaje");
         }
