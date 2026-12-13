@@ -27,6 +27,7 @@
                 <ComboBox fx:id="cmbFiltroTipo" prefWidth="130" />
                 <Button onAction="#agregar" text="Agregar" />
                 <Button onAction="#editar" text="Editar" />
+                <Button onAction="#eliminar" text="Eliminar" />
                 <Button onAction="#abrirDetalle" text="Ver detalle" />
             </HBox>
         </VBox>
