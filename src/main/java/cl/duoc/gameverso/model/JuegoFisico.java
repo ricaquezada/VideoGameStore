@@ -34,12 +34,12 @@ public class JuegoFisico extends VideoJuego {
             throw new IllegalArgumentException("El idioma no puede estar vacío");
         }
 
-        String limpio = idioma.trim();
-        switch (limpio) {
+        String texto = idioma.trim();
+        switch (texto) {
             case "Español":
             case "Inglés":
             case "Multilenguaje":
-                this.idioma = limpio;
+                this.idioma = texto;
                 break;
             default:
                 throw new IllegalArgumentException(

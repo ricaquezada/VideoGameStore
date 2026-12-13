@@ -32,14 +32,14 @@ public class JuegoDigital extends VideoJuego {
             throw new IllegalArgumentException("La tienda digital no puede estar vacía");
         }
 
-        String limpio = tiendaDigital.trim();
-        switch (limpio) {
+        String texto = tiendaDigital.trim();
+        switch (texto) {
             case "Steam":
             case "Epic Games":
             case "PlayStation Store":
             case "Xbox Store":
             case "Nintendo eShop":
-                this.tiendaDigital = limpio;
+                this.tiendaDigital = texto;
                 break;
             default:
                 throw new IllegalArgumentException(
