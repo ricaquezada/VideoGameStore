@@ -1,0 +1,57 @@
+# Modelo Entidad-Relación — VideoGameStore
+
+```mermaid
+erDiagram
+    PLATAFORMA ||--o{ VIDEOJUEGO : "se vende en"
+    CLIENTE ||--o{ VIDEOJUEGO : "compra"
+
+    PLATAFORMA {
+        INT id_plataforma PK
+        VARCHAR nombre UK
+    }
+
+    CLIENTE {
+        INT id_cliente PK
+        VARCHAR rut UK
+        VARCHAR nombre
+        VARCHAR correo
+    }
+
+    VIDEOJUEGO {
+        INT id PK
+        INT id_plataforma FK
+        INT id_cliente FK
+        VARCHAR codigo UK
+        VARCHAR nombre
+        INT precio
+        INT id_tipo
+        VARCHAR condicion
+        DECIMAL tamano_descarga
+        VARCHAR extras
+        BOOLEAN reservado
+    }
+```
+
+## Relaciones
+
+- **Una plataforma tiene muchos videojuegos** (1:N). La clave foránea `videojuego.id_plataforma` referencia a `plataforma.id_plataforma`.
+- **Un cliente tiene muchos videojuegos** (1:N). La clave foránea `videojuego.id_cliente` referencia a `cliente.id_cliente`.
+- `id_tipo` distingue el subtipo del modelo: `1` = Físico, `2` = Digital, `3` = Coleccionista.
+
+## Atributos propios de cada subtipo
+
+| Subtipo | Atributo | Cuándo se usa |
+|---|---|---|
+| Físico (`id_tipo = 1`) | `condicion` | "Nuevo" o "Usado" |
+| Digital (`id_tipo = 2`) | `tamano_descarga` | Tamaño en GB (decimal) |
+| Coleccionista (`id_tipo = 3`) | `extras`, `reservado` | Contenido extra y si está reservado |
+
+Los atributos que no corresponden al tipo quedan en `NULL`.
+
+## Normalización (3FN)
+
+- **1FN:** todos los atributos son atómicos (no hay listas ni valores repetidos en una celda).
+- **2FN:** las claves primarias de `videojuego`, `cliente` y `plataforma` son simples, por lo que no existen dependencias parciales.
+- **3FN:** el nombre de la plataforma y los datos del cliente no se repiten en `videojuego`; se guardan una sola vez en sus tablas y se referencian con claves foráneas. No hay dependencias transitivas.
+
+El script `sql/videogamestore_db.sql` crea exactamente estas tablas, con sus claves primarias, claves foráneas y restricciones `CHECK` de precio, tipo y tamaño de descarga.
