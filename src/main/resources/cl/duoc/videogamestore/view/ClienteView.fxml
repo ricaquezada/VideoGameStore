@@ -13,7 +13,6 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:id="panelCliente"
       fx:controller="cl.duoc.videogamestore.controller.ClienteController"
-      styleClass="ventana-secundaria"
       prefWidth="430" spacing="12">
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>

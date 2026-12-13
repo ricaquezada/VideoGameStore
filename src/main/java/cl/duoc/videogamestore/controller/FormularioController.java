@@ -163,13 +163,12 @@ public class FormularioController {
             ClienteController controller = loader.getController();
             controller.configurar(repository);
 
-            Scene escena = new Scene(root);
-            Tema.aplicarHojaEstilos(escena);
+            Tema.aplicarVentanaSecundaria(root);
 
             Stage ventana = new Stage();
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setTitle("Nuevo cliente");
-            ventana.setScene(escena);
+            ventana.setScene(new Scene(root));
             ventana.showAndWait();
 
             Cliente creado = controller.getClienteCreado();

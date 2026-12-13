@@ -41,26 +41,6 @@ public final class EstiloPlataforma {
         return null;
     }
 
-    /**
-     * @return la clase CSS que pinta la fila de la tabla según la plataforma.
-     */
-    public static String claseDe(Plataforma plataforma) {
-        Color color = colorDe(plataforma);
-        if (color == null) {
-            return null;
-        }
-        if (color.equals(XBOX)) {
-            return "fila-xbox";
-        }
-        if (color.equals(SWITCH)) {
-            return "fila-switch";
-        }
-        if (color.equals(PS5)) {
-            return "fila-ps5";
-        }
-        return "fila-pc";
-    }
-
     private static String normalizar(String texto) {
         return Normalizer.normalize(texto.trim().toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")

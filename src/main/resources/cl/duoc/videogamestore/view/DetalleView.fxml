@@ -12,7 +12,6 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:id="panelDetalle"
       fx:controller="cl.duoc.videogamestore.controller.DetalleController"
-      styleClass="ventana-secundaria"
       prefWidth="460" prefHeight="430" spacing="12">
 
     <padding>

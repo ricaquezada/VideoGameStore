@@ -11,6 +11,7 @@ import cl.duoc.videogamestore.util.EstiloPlataforma;
 import cl.duoc.videogamestore.util.Formato;
 import cl.duoc.videogamestore.util.Tema;
 
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -23,11 +24,15 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuBar;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -52,6 +57,9 @@ public class MainController {
     @FXML private Label lblCantidad;
     @FXML private Label lblTotal;
     @FXML private Label lblMensaje;
+    @FXML private MenuBar menuBar;
+    @FXML private HBox barraBusqueda;
+    @FXML private Label lblBuscar;
 
     private final VideoJuegoRepository repository = new VideoJuegoRepository(new VideoJuegoDAOImpl());
 
@@ -122,6 +130,9 @@ public class MainController {
                 }
             };
 
+            fila.selectedProperty().addListener((obs, anterior, actual) ->
+                    actualizarColorFila(fila));
+
             fila.setOnMouseClicked(evento -> {
                 if (evento.getClickCount() == 2 && !fila.isEmpty()) {
                     abrirDetalleDe(fila.getItem());
@@ -131,20 +142,40 @@ public class MainController {
         });
 
         cargarDatos();
+
+        Platform.runLater(this::aplicarTema);
     }
 
-    private void actualizarColorFila(TableRow<VideoJuego> fila) {
-        fila.getStyleClass().removeAll("fila-xbox", "fila-switch", "fila-ps5", "fila-pc");
-
-        VideoJuego juego = fila.getItem();
-        if (juego == null) {
+    private void aplicarTema() {
+        if (tblJuegos.getScene() == null) {
             return;
         }
 
-        String clase = EstiloPlataforma.claseDe(juego.getPlataforma());
-        if (clase != null) {
-            fila.getStyleClass().add(clase);
+        Parent raiz = tblJuegos.getScene().getRoot();
+        if (raiz instanceof Region region) {
+            Tema.aplicarFondoVentana(region);
         }
+
+        Tema.aplicarMenu(menuBar);
+        Tema.aplicarBarraBusqueda(barraBusqueda, lblBuscar);
+        Tema.aplicarTabla(tblJuegos);
+        Tema.aplicarBotones(raiz);
+        Tema.aplicarCamposTexto(raiz);
+        Tema.aplicarCombos(raiz);
+        Tema.aplicarEtiquetaMensaje(lblMensaje);
+    }
+
+    private void actualizarColorFila(TableRow<VideoJuego> fila) {
+        VideoJuego juego = fila.getItem();
+        Color color = juego == null ? null : EstiloPlataforma.colorDe(juego.getPlataforma());
+        if (color == null) {
+            fila.setBackground(null);
+            fila.setBorder(null);
+            return;
+        }
+
+        fila.setBackground(Tema.fondo(color));
+        fila.setBorder(fila.isSelected() ? Tema.borde(Tema.AZUL, 0, 2) : null);
     }
 
     private void cargarDatos() {
@@ -242,13 +273,12 @@ public class MainController {
                 controller.configurarEdicion(juego);
             }
 
-            Scene escena = new Scene(root);
-            Tema.aplicarHojaEstilos(escena);
+            Tema.aplicarVentanaSecundaria(root);
 
             Stage ventana = new Stage();
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setTitle(juego == null ? "Nuevo videojuego" : "Editar videojuego");
-            ventana.setScene(escena);
+            ventana.setScene(new Scene(root));
             ventana.showAndWait();
 
             if (controller.isGuardado()) {
@@ -324,13 +354,12 @@ public class MainController {
             DetalleController controller = loader.getController();
             controller.mostrar(juego);
 
-            Scene escena = new Scene(root);
-            Tema.aplicarHojaEstilos(escena);
+            Tema.aplicarVentanaSecundaria(root);
 
             Stage ventana = new Stage();
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setTitle("Detalle del videojuego");
-            ventana.setScene(escena);
+            ventana.setScene(new Scene(root));
             ventana.showAndWait();
         } catch (IOException e) {
             mostrarError("No se pudo abrir la ventana de detalle.");
