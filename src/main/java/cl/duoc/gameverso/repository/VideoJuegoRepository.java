@@ -51,7 +51,13 @@ public class VideoJuegoRepository {
         cargar();
     }
 
+
     public void agregarCliente(Cliente cliente) throws PersitenciaException {
+        for (Cliente existente : dao.obtenerClientes()) {
+            if (existente.getRut().equals(cliente.getRut())) {
+                throw new IllegalArgumentException("Ya existe un cliente con ese RUT");
+            }
+        }
         dao.insertarCliente(cliente);
     }
 

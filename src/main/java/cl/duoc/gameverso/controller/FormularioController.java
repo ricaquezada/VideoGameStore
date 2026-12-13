@@ -128,22 +128,22 @@ public class FormularioController {
     }
 
     @FXML
-    public void guardar() {
-        try {
+    public void guardar(){
+        try{
             VideoJuego juego = leerFormulario();
-            if (juegoEditado == null) {
+            if(juegoEditado == null){
                 juego.setEstado(VideoJuego.ESTADO_INICIAL);
                 repository.agregar(juego);
-            } else {
+            }else{
                 juego.setId(juegoEditado.getId());
                 juego.setEstado(cmbEstado.getValue());
                 repository.actualizar(juego);
             }
             guardado = true;
             cerrarVentana();
-        } catch (IllegalArgumentException e) {
+        }catch(IllegalArgumentException e) {
             mostrarError(e.getMessage());
-        } catch (PersitenciaException e) {
+        }catch(PersitenciaException e) {
             mostrarError("No se pudo guardar el videojuego: " + e.getMessage());
         }
     }
@@ -155,7 +155,7 @@ public class FormularioController {
 
     @FXML
     public void nuevoCliente() {
-        try {
+        try{
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/cl/duoc/gameverso/view/ClienteView.fxml"));
             Parent root = loader.load();
@@ -175,20 +175,20 @@ public class FormularioController {
             Cliente creado = controller.getClienteCreado();
             cmbCliente.setItems(FXCollections.observableArrayList(repository.obtenerClientes()));
             if (creado != null) {
-                seleccionarCliente(creado.getId());
+                seleccionarCliente(creado.getRut());
                 lblMensajeFormulario.setTextFill(Color.BLACK);
                 lblMensajeFormulario.setText("Cliente registrado. Ya puedes asignarlo al videojuego.");
             }
-        } catch (IOException e) {
+        }catch(IOException e) {
             mostrarError("No se pudo abrir la ventana de nuevo cliente.");
         } catch (PersitenciaException e) {
             mostrarError("No se pudieron recargar los clientes: " + e.getMessage());
         }
     }
 
-    private void seleccionarCliente(int id) {
+    private void seleccionarCliente(String rut) {
         for (Cliente cliente : cmbCliente.getItems()) {
-            if (cliente.getId() == id) {
+            if (cliente.getRut().equals(rut)) {
                 cmbCliente.setValue(cliente);
                 return;
             }

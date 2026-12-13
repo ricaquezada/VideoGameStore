@@ -46,8 +46,7 @@ public class JuegoDigital extends VideoJuego {
                 this.tiendaDigital = texto;
                 break;
             default:
-                throw new IllegalArgumentException(
-                        "La tienda debe ser Steam, Epic Games, PlayStation Store, Xbox Store o Nintendo eShop.");
+                throw new IllegalArgumentException("La tienda debe ser Steam, Epic Games, PlayStation Store, Xbox Store o Nintendo eShop.");
         }
     }
 

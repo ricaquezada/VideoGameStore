@@ -13,7 +13,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,11 +44,9 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 String nombre = resultado.getString("nombre");
                 int precio = resultado.getInt("precio");
 
-                Plataforma plataforma = buscarPlataforma(
-                        conexion, resultado.getInt("id_plataforma"));
+                Plataforma plataforma = buscarPlataforma(conexion, resultado.getInt("id_plataforma"));
 
-                Cliente cliente = buscarCliente(
-                        conexion, resultado.getInt("id_cliente"));
+                Cliente cliente = buscarCliente(conexion, resultado.getInt("id_cliente"));
 
                 VideoJuego juego;
                 if (tipo == 1) {
@@ -97,18 +94,17 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             sentencia = conexion.prepareStatement(sql);
             resultado = sentencia.executeQuery();
 
-            while (resultado.next()) {
+            while(resultado.next()) {
                 plataformas.add(new Plataforma(
                         resultado.getInt("id_plataforma"),
                         resultado.getString("nombre")));
             }
 
-        } catch (SQLException e) {
+        }catch(SQLException e) {
             throw new PersitenciaException("Error al leer las plataformas desde la base de datos", e);
-        } finally {
+        }finally{
             cerrar(resultado, sentencia, conexion);
         }
-
         return plataformas;
     }
 
@@ -129,7 +125,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             sentencia = conexion.prepareStatement(sql);
             resultado = sentencia.executeQuery();
 
-            while (resultado.next()) {
+            while(resultado.next()){
                 clientes.add(new Cliente(
                         resultado.getInt("id_cliente"),
                         resultado.getString("rut"),
@@ -137,9 +133,9 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                         resultado.getString("correo")));
             }
 
-        } catch (SQLException e) {
+        }catch(SQLException e){
             throw new PersitenciaException("Error al leer los clientes desde la base de datos", e);
-        } finally {
+        }finally{
             cerrar(resultado, sentencia, conexion);
         }
 
@@ -167,7 +163,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             sentencia.setString(4, juego.getNombre());
             sentencia.setInt(5, juego.getPrecio());
 
-            if (juego instanceof JuegoFisico) {
+            if(juego instanceof JuegoFisico){
                 JuegoFisico fisico = (JuegoFisico) juego;
                 sentencia.setInt(6, 1);
                 sentencia.setString(7, juego.getEstado());
@@ -177,8 +173,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(11, null);
                 sentencia.setString(12, fisico.getIdioma());
                 sentencia.setObject(13, null);
-            } else if (juego instanceof JuegoDigital) {
-                JuegoDigital digital = (JuegoDigital) juego;
+            }else if(juego instanceof JuegoDigital){
+                JuegoDigital digital =(JuegoDigital) juego;
                 sentencia.setInt(6, 2);
                 sentencia.setString(7, juego.getEstado());
                 sentencia.setObject(8, null);
@@ -187,7 +183,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(11, null);
                 sentencia.setObject(12, null);
                 sentencia.setString(13, digital.getTiendaDigital());
-            } else {
+            }else{
                 JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
                 sentencia.setInt(6, 3);
                 sentencia.setString(7, juego.getEstado());
@@ -200,12 +196,12 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             }
 
             int filas = sentencia.executeUpdate();
-            if (filas == 0) {
+            if(filas == 0) {
                 throw new PersitenciaException("No se pudo insertar el videojuego");
             }
 
-        } catch (SQLIntegrityConstraintViolationException e) {
-            if (e.getErrorCode() == 1062) {
+        }catch(SQLIntegrityConstraintViolationException e) {
+            if(e.getErrorCode() == 1062) {
                 throw new PersitenciaException(
                         "Ya existe un videojuego con el código " + juego.getCodigo()
                                 + ". Usa otro código.", e);
@@ -239,7 +235,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             sentencia.setString(3, juego.getNombre());
             sentencia.setInt(4, juego.getPrecio());
 
-            if (juego instanceof JuegoFisico) {
+            if(juego instanceof JuegoFisico){
                 JuegoFisico fisico = (JuegoFisico) juego;
                 sentencia.setInt(5, 1);
                 sentencia.setString(6, juego.getEstado());
@@ -249,7 +245,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(10, null);
                 sentencia.setString(11, fisico.getIdioma());
                 sentencia.setObject(12, null);
-            } else if (juego instanceof JuegoDigital) {
+            }else if(juego instanceof JuegoDigital){
                 JuegoDigital digital = (JuegoDigital) juego;
                 sentencia.setInt(5, 2);
                 sentencia.setString(6, juego.getEstado());
@@ -259,7 +255,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(10, null);
                 sentencia.setObject(11, null);
                 sentencia.setString(12, digital.getTiendaDigital());
-            } else {
+            }else{
                 JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
                 sentencia.setInt(5, 3);
                 sentencia.setString(6, juego.getEstado());
@@ -316,14 +312,13 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
         Connection conexion = null;
         PreparedStatement sentencia = null;
-        ResultSet claves = null;
 
         try {
             conexion = ConexionBD.getConnection();
 
             String sql = "INSERT INTO cliente (rut, nombre, correo) VALUES (?, ?, ?)";
 
-            sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            sentencia = conexion.prepareStatement(sql);
             sentencia.setString(1, cliente.getRut());
             sentencia.setString(2, cliente.getNombre());
             sentencia.setString(3, cliente.getCorreo());
@@ -332,18 +327,10 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             if (filas == 0) {
                 throw new PersitenciaException("No se pudo insertar el cliente");
             }
-
-            claves = sentencia.getGeneratedKeys();
-            if (claves.next()) {
-                cliente.setId(claves.getInt(1));
-            }
-
-        } catch (SQLIntegrityConstraintViolationException e) {
-            throw new PersitenciaException("Ya existe un cliente con ese RUT", e);
         } catch (SQLException e) {
             throw new PersitenciaException("No se pudo registrar el cliente en la base de datos", e);
         } finally {
-            cerrar(claves, sentencia, conexion);
+            cerrar(null, sentencia, conexion);
         }
     }
 
@@ -388,7 +375,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                         resultado.getString("nombre"),
                         resultado.getString("correo"));
             }
-            return new Cliente(idCliente, "Sin RUT", "Sin cliente", "sin@correo.cl");
+            return new Cliente(idCliente, "Sin RUT", "Sin cliente", "sin@example.com");
 
         } finally {
             cerrar(resultado, sentencia, null);
@@ -396,18 +383,23 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
     }
 
     private void cerrar(ResultSet resultado, PreparedStatement sentencia, Connection conexion) {
-        if (resultado != null) {
-            try {
+        if(resultado != null){
+            try{
                 resultado.close();
-            } catch (SQLException e) {
+            }catch(SQLException e){
             }
         }
-        if (sentencia != null) {
+        if(sentencia != null){
             try {
                 sentencia.close();
-            } catch (SQLException e) {
+            }catch(SQLException e) {
             }
         }
-        ConexionBD.cerrar(conexion);
+        if(conexion != null){
+            try{
+                conexion.close();
+            }catch(SQLException e){
+            }
+        }
     }
 }
