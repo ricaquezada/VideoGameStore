@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="panelDetalle"
+      fx:controller="cl.duoc.videogamestore.controller.DetalleController"
+      styleClass="ventana-secundaria"
+      prefWidth="460" prefHeight="430" spacing="12">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label fx:id="lblTitulo"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="lblCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="lblNombre" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="lblTipo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="lblEstado" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Plataforma:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Label fx:id="lblPlataforma" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Label fx:id="lblCliente" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Precio:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <Label fx:id="lblPrecio" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <Label text="Precio final:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <Label fx:id="lblPrecioFinal" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+        <Label text="Detalle:" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+        <Label fx:id="lblDetalle" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="btnCerrar" text="Cerrar" onAction="#cerrar"/>
+    </HBox>
+</VBox>
