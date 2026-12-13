@@ -29,6 +29,14 @@ Cada tipo tiene al menos dos datos propios:
 | Digital | Tamaño de descarga y tienda digital |
 | Coleccionista | Extras y reservado |
 
+## Diseño orientado a objetos
+
+- `VideoJuego` es la clase base abstracta con los datos comunes (código, nombre, precio, plataforma y cliente).
+- `JuegoFisico`, `JuegoDigital` y `JuegoDeColeccion` heredan de `VideoJuego` y sobrescriben `getTipo()` y `calcularPrecioFinal()`.
+- `Calculable` es una interfaz con el comportamiento común `calcularPrecioFinal()`. La implementan los tres tipos a través de `VideoJuego`.
+- `Reservable` es una interfaz con el comportamiento propio de los juegos de colección (`isReservado()` y `setReservado()`).
+- El detalle de un videojuego llama a `calcularPrecioFinal()` sin preguntar el tipo: cada objeto responde con su propia regla (polimorfismo).
+
 ## Base de datos
 
 1. Inicia MySQL (por ejemplo, desde XAMPP).
@@ -80,6 +88,7 @@ src/main/java/cl/duoc/gameverso/
 │   ├── JuegoDeColeccion.java
 │   ├── Cliente.java
 │   ├── Plataforma.java
+│   ├── Calculable.java
 │   └── Reservable.java
 └── repository/VideoJuegoRepository.java
 ```

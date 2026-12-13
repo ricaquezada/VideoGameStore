@@ -1,6 +1,6 @@
 package cl.duoc.gameverso.model;
 
-public abstract class VideoJuego {
+public abstract class VideoJuego implements Calculable {
     private int id;
     private String codigo;
     private String nombre;
@@ -87,8 +87,6 @@ public abstract class VideoJuego {
     }
 
     public abstract String getTipo();
-
-    public abstract int calcularPrecioFinal();
 
     public int calculaPrecioFinal(int cantidad){
         return calcularPrecioFinal() * cantidad;
