@@ -32,7 +32,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             conexion = ConexionBD.getConnection();
 
             String sql = "SELECT id, id_plataforma, id_cliente, codigo, nombre, precio, "
-                    + "id_tipo, condicion, tamano_descarga, extras, reservado "
+                    + "id_tipo, condicion, tamano_descarga, extras, reservado, "
+                    + "idioma, tienda_digital "
                     + "FROM videojuego ORDER BY id";
 
             sentencia = conexion.prepareStatement(sql);
@@ -53,10 +54,12 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 VideoJuego juego;
                 if (tipo == 1) {
                     juego = new JuegoFisico(codigo, nombre, precio, plataforma, cliente,
-                            resultado.getString("condicion"));
+                            resultado.getString("condicion"),
+                            resultado.getString("idioma"));
                 } else if (tipo == 2) {
                     juego = new JuegoDigital(codigo, nombre, precio, plataforma, cliente,
-                            resultado.getDouble("tamano_descarga"));
+                            resultado.getDouble("tamano_descarga"),
+                            resultado.getString("tienda_digital"));
                 } else {
                     juego = new JuegoDeColeccion(codigo, nombre, precio, plataforma, cliente,
                             resultado.getString("extras"),
@@ -152,8 +155,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             conexion = ConexionBD.getConnection();
 
             String sql = "INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, "
-                    + "id_tipo, condicion, tamano_descarga, extras, reservado) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                    + "id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
             sentencia = conexion.prepareStatement(sql);
 
@@ -170,6 +173,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(8, null);
                 sentencia.setObject(9, null);
                 sentencia.setObject(10, null);
+                sentencia.setString(11, fisico.getIdioma());
+                sentencia.setObject(12, null);
             } else if (juego instanceof JuegoDigital) {
                 JuegoDigital digital = (JuegoDigital) juego;
                 sentencia.setInt(6, 2);
@@ -177,6 +182,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setDouble(8, digital.getTamannoDescarga());
                 sentencia.setObject(9, null);
                 sentencia.setObject(10, null);
+                sentencia.setObject(11, null);
+                sentencia.setString(12, digital.getTiendaDigital());
             } else {
                 JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
                 sentencia.setInt(6, 3);
@@ -184,6 +191,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(8, null);
                 sentencia.setString(9, coleccion.getExtra());
                 sentencia.setBoolean(10, coleccion.isReservado());
+                sentencia.setObject(11, null);
+                sentencia.setObject(12, null);
             }
 
             int filas = sentencia.executeUpdate();
@@ -209,7 +218,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
             String sql = "UPDATE videojuego SET id_plataforma = ?, id_cliente = ?, codigo = ?, "
                     + "nombre = ?, precio = ?, id_tipo = ?, condicion = ?, tamano_descarga = ?, "
-                    + "extras = ?, reservado = ? WHERE id = ?";
+                    + "extras = ?, reservado = ?, idioma = ?, tienda_digital = ? WHERE id = ?";
 
             sentencia = conexion.prepareStatement(sql);
 
@@ -226,6 +235,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(8, null);
                 sentencia.setObject(9, null);
                 sentencia.setObject(10, null);
+                sentencia.setString(11, fisico.getIdioma());
+                sentencia.setObject(12, null);
             } else if (juego instanceof JuegoDigital) {
                 JuegoDigital digital = (JuegoDigital) juego;
                 sentencia.setInt(6, 2);
@@ -233,6 +244,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setDouble(8, digital.getTamannoDescarga());
                 sentencia.setObject(9, null);
                 sentencia.setObject(10, null);
+                sentencia.setObject(11, null);
+                sentencia.setString(12, digital.getTiendaDigital());
             } else {
                 JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
                 sentencia.setInt(6, 3);
@@ -240,9 +253,11 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 sentencia.setObject(8, null);
                 sentencia.setString(9, coleccion.getExtra());
                 sentencia.setBoolean(10, coleccion.isReservado());
+                sentencia.setObject(11, null);
+                sentencia.setObject(12, null);
             }
 
-            sentencia.setInt(11, juego.getId());
+            sentencia.setInt(13, juego.getId());
 
             int filas = sentencia.executeUpdate();
             if (filas == 0) {

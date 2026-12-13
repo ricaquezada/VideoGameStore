@@ -28,8 +28,8 @@ CREATE TABLE cliente (
 
 -- Videojuegos.
 -- id_tipo: 1 = Físico, 2 = Digital, 3 = Coleccionista.
--- condicion se usa solo en Físico.
--- tamano_descarga se usa solo en Digital.
+-- condicion e idioma se usan solo en Físico.
+-- tamano_descarga y tienda_digital se usan solo en Digital.
 -- extras y reservado se usan solo en Coleccionista.
 CREATE TABLE videojuego (
     id               INT           NOT NULL AUTO_INCREMENT,
@@ -43,6 +43,8 @@ CREATE TABLE videojuego (
     tamano_descarga  DECIMAL(5,2)  NULL,
     extras           VARCHAR(150)  NULL,
     reservado        BOOLEAN       NULL,
+    idioma           VARCHAR(20)   NULL,
+    tienda_digital   VARCHAR(30)   NULL,
     CONSTRAINT pk_videojuego PRIMARY KEY (id),
     CONSTRAINT uq_videojuego_codigo UNIQUE (codigo),
     CONSTRAINT fk_videojuego_plataforma FOREIGN KEY (id_plataforma)
@@ -51,7 +53,16 @@ CREATE TABLE videojuego (
         REFERENCES cliente (id_cliente),
     CONSTRAINT ck_videojuego_precio CHECK (precio > 0),
     CONSTRAINT ck_videojuego_tipo CHECK (id_tipo BETWEEN 1 AND 3),
-    CONSTRAINT ck_videojuego_tamano CHECK (tamano_descarga IS NULL OR tamano_descarga > 0)
+    CONSTRAINT ck_videojuego_tamano CHECK (tamano_descarga IS NULL OR tamano_descarga > 0),
+    CONSTRAINT ck_videojuego_idioma CHECK (idioma IS NULL
+        OR idioma IN ('Español', 'Inglés', 'Multilenguaje')),
+    CONSTRAINT ck_videojuego_tienda CHECK (tienda_digital IS NULL
+        OR tienda_digital IN ('Steam', 'Epic Games', 'PlayStation Store',
+                              'Xbox Store', 'Nintendo eShop')),
+    CONSTRAINT ck_videojuego_idioma_tipo CHECK (
+        (id_tipo = 1 AND idioma IS NOT NULL) OR (id_tipo <> 1 AND idioma IS NULL)),
+    CONSTRAINT ck_videojuego_tienda_tipo CHECK (
+        (id_tipo = 2 AND tienda_digital IS NOT NULL) OR (id_tipo <> 2 AND tienda_digital IS NULL))
 );
 
 -- Datos iniciales
@@ -63,11 +74,11 @@ INSERT INTO plataforma (nombre) VALUES ('SWITCH');
 INSERT INTO cliente (rut, nombre, correo) VALUES ('12.345.678-9', 'Ana Pérez', 'ana.perez@correo.cl');
 INSERT INTO cliente (rut, nombre, correo) VALUES ('9.876.543-2', 'Luis Soto', 'luis.soto@correo.cl');
 
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado)
-VALUES (4, 1, 'ZEL001', 'The Legend of Zelda: Tears of the Kingdom', 59990, 1, 'Nuevo', NULL, NULL, NULL);
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado)
-VALUES (2, 1, 'GTA002', 'Grand Theft Auto VI', 79990, 2, NULL, 150.00, NULL, NULL);
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado)
-VALUES (1, 2, 'COD003', 'Call of Duty: Modern Warfare 4', 69990, 2, NULL, 80.00, NULL, NULL);
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado)
-VALUES (3, 2, 'GOW004', 'Gears of War: E-Day Collector''s Edition', 129990, 3, NULL, NULL, 'Placas metálicas COG a escala 1:1, SteelBook, lámina de arte y fotografía de los personajes', TRUE);
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (4, 1, 'ZEL001', 'The Legend of Zelda: Tears of the Kingdom', 59990, 1, 'Nuevo', NULL, NULL, NULL, 'Español', NULL);
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (2, 1, 'GTA002', 'Grand Theft Auto VI', 79990, 2, NULL, 150.00, NULL, NULL, NULL, 'PlayStation Store');
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (1, 2, 'COD003', 'Call of Duty: Modern Warfare 4', 69990, 2, NULL, 80.00, NULL, NULL, NULL, 'Steam');
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (3, 2, 'GOW004', 'Gears of War: E-Day Collector''s Edition', 129990, 3, NULL, NULL, 'Placas metálicas COG a escala 1:1, SteelBook, lámina de arte y fotografía de los personajes', TRUE, NULL, NULL);

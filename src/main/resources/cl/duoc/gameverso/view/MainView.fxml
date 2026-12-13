@@ -78,7 +78,11 @@
 
                 <Label fx:id="lblDetalle" text="Condición:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
                 <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                <Label fx:id="lblDetalle2" text="Idioma:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <ComboBox fx:id="cmbDetalle2" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
             <rowConstraints>
+               <RowConstraints />
                <RowConstraints />
                <RowConstraints />
                <RowConstraints />

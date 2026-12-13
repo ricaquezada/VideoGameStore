@@ -21,6 +21,14 @@ El proyecto mantiene el CRUD simple de la primera versión de GameVerso y agrega
 | Digital | Precio base con 10% de descuento |
 | Coleccionista | Precio base + 20% |
 
+Cada tipo tiene al menos dos datos propios:
+
+| Tipo | Datos propios |
+|---|---|
+| Físico | Condición e idioma |
+| Digital | Tamaño de descarga y tienda digital |
+| Coleccionista | Extras y reservado |
+
 ## Base de datos
 
 1. Inicia MySQL (por ejemplo, desde XAMPP).

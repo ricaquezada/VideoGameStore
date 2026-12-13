@@ -26,7 +26,9 @@ erDiagram
         INT precio
         INT id_tipo
         VARCHAR condicion
+        VARCHAR idioma
         DECIMAL tamano_descarga
+        VARCHAR tienda_digital
         VARCHAR extras
         BOOLEAN reservado
     }
@@ -40,10 +42,10 @@ erDiagram
 
 ## Atributos propios de cada subtipo
 
-| Subtipo | Atributo | Cuándo se usa |
+| Subtipo | Atributos propios | Cuándo se usan |
 |---|---|---|
-| Físico (`id_tipo = 1`) | `condicion` | "Nuevo" o "Usado" |
-| Digital (`id_tipo = 2`) | `tamano_descarga` | Tamaño en GB (decimal) |
+| Físico (`id_tipo = 1`) | `condicion`, `idioma` | Condición del ejemplar y idioma del juego |
+| Digital (`id_tipo = 2`) | `tamano_descarga`, `tienda_digital` | Tamaño en GB y tienda donde se adquirió |
 | Coleccionista (`id_tipo = 3`) | `extras`, `reservado` | Contenido extra y si está reservado |
 
 Los atributos que no corresponden al tipo quedan en `NULL`.

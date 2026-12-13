@@ -41,10 +41,13 @@ public class DetalleController {
         lblPrecioFinal.setText("$" + juego.calcularPrecioFinal());
 
         if (juego instanceof JuegoFisico) {
-            lblDetalle.setText("Condición: " + ((JuegoFisico) juego).getCondicion());
+            JuegoFisico fisico = (JuegoFisico) juego;
+            lblDetalle.setText("Condición: " + fisico.getCondicion()
+                    + " · Idioma: " + fisico.getIdioma());
         } else if (juego instanceof JuegoDigital) {
-            lblDetalle.setText("Tamaño de descarga: "
-                    + ((JuegoDigital) juego).getTamannoDescarga() + " GB");
+            JuegoDigital digital = (JuegoDigital) juego;
+            lblDetalle.setText("Tamaño de descarga: " + digital.getTamannoDescarga()
+                    + " GB · Tienda: " + digital.getTiendaDigital());
         } else {
             JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
             lblDetalle.setText("Extras: " + coleccion.getExtra()

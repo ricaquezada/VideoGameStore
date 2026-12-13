@@ -63,6 +63,8 @@ public class MainController {
     @FXML private ComboBox<String> cmbTipo;
     @FXML private TextField txtDetalle;
     @FXML private Label lblDetalle;
+    @FXML private Label lblDetalle2;
+    @FXML private ComboBox<String> cmbDetalle2;
     @FXML private CheckBox chkReservado;
 
     @FXML private MenuBar menuBar;
@@ -227,10 +229,12 @@ public class MainController {
 
     private String detalleDe(VideoJuego juego) {
         if (juego instanceof JuegoFisico) {
-            return "Condición: " + ((JuegoFisico) juego).getCondicion();
+            JuegoFisico fisico = (JuegoFisico) juego;
+            return "Condición: " + fisico.getCondicion() + " · Idioma: " + fisico.getIdioma();
         }
         if (juego instanceof JuegoDigital) {
-            return ((JuegoDigital) juego).getTamannoDescarga() + " GB";
+            JuegoDigital digital = (JuegoDigital) juego;
+            return digital.getTamannoDescarga() + " GB · " + digital.getTiendaDigital();
         }
         JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
         return coleccion.getExtra() + (coleccion.isReservado() ? " (reservado)" : "");
@@ -295,6 +299,7 @@ public class MainController {
         txtNombre.clear();
         txtPrecio.clear();
         txtDetalle.clear();
+        cmbDetalle2.setValue(null);
         cmbPlataforma.setValue(null);
         cmbCliente.setValue(null);
         cmbTipo.setValue(null);
@@ -431,8 +436,12 @@ public class MainController {
             throw new IllegalArgumentException("Debes completar el campo " + lblDetalle.getText());
         }
 
+        String segundoDato = cmbDetalle2.getValue();
         if (tipo.equals("Fisico")) {
-            return new JuegoFisico(codigo, nombre, precio, plataforma, cliente, detalle);
+            if (segundoDato == null || segundoDato.isBlank()) {
+                throw new IllegalArgumentException("Debes seleccionar el idioma del juego físico.");
+            }
+            return new JuegoFisico(codigo, nombre, precio, plataforma, cliente, detalle, segundoDato);
         }
         if (tipo.equals("Digital")) {
             double tamano;
@@ -442,7 +451,10 @@ public class MainController {
                 throw new IllegalArgumentException(
                         "El tamaño de descarga debe ser un número decimal, por ejemplo 45.5.");
             }
-            return new JuegoDigital(codigo, nombre, precio, plataforma, cliente, tamano);
+            if (segundoDato == null || segundoDato.isBlank()) {
+                throw new IllegalArgumentException("Debes seleccionar la tienda digital.");
+            }
+            return new JuegoDigital(codigo, nombre, precio, plataforma, cliente, tamano, segundoDato);
         }
         return new JuegoDeColeccion(codigo, nombre, precio, plataforma, cliente, detalle,
                 chkReservado.isSelected());
@@ -467,14 +479,19 @@ public class MainController {
         }
 
         if (juego instanceof JuegoFisico) {
-            txtDetalle.setText(((JuegoFisico) juego).getCondicion());
+            JuegoFisico fisico = (JuegoFisico) juego;
+            txtDetalle.setText(fisico.getCondicion());
+            cmbDetalle2.setValue(fisico.getIdioma());
             chkReservado.setSelected(false);
         } else if (juego instanceof JuegoDigital) {
-            txtDetalle.setText(String.valueOf(((JuegoDigital) juego).getTamannoDescarga()));
+            JuegoDigital digital = (JuegoDigital) juego;
+            txtDetalle.setText(String.valueOf(digital.getTamannoDescarga()));
+            cmbDetalle2.setValue(digital.getTiendaDigital());
             chkReservado.setSelected(false);
         } else {
             JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
             txtDetalle.setText(coleccion.getExtra());
+            cmbDetalle2.setValue(null);
             chkReservado.setSelected(coleccion.isReservado());
         }
     }
@@ -486,15 +503,43 @@ public class MainController {
             chkReservado.setSelected(false);
         }
 
+        cmbDetalle2.setValue(null);
+
+        if (tipo == null) {
+            lblDetalle.setText("Detalle:");
+            txtDetalle.setPromptText("");
+            mostrarSegundoDato(false);
+            return;
+        }
+
         if ("Digital".equals(tipo)) {
             lblDetalle.setText("Tamaño (GB):");
             txtDetalle.setPromptText("Ej: 45.5");
+            lblDetalle2.setText("Tienda digital:");
+            cmbDetalle2.setItems(FXCollections.observableArrayList(
+                    "Steam", "Epic Games", "PlayStation Store", "Xbox Store", "Nintendo eShop"));
+            mostrarSegundoDato(true);
         } else if (esColeccionista) {
             lblDetalle.setText("Extras:");
             txtDetalle.setPromptText("Ej: Figura, artbook y steelbook");
+            mostrarSegundoDato(false);
         } else {
             lblDetalle.setText("Condición:");
             txtDetalle.setPromptText("");
+            lblDetalle2.setText("Idioma:");
+            cmbDetalle2.setItems(FXCollections.observableArrayList(
+                    "Español", "Inglés", "Multilenguaje"));
+            mostrarSegundoDato(true);
+        }
+    }
+
+    private void mostrarSegundoDato(boolean visible) {
+        lblDetalle2.setVisible(visible);
+        lblDetalle2.setManaged(visible);
+        cmbDetalle2.setVisible(visible);
+        cmbDetalle2.setManaged(visible);
+        if (!visible) {
+            cmbDetalle2.setValue(null);
         }
     }
 
