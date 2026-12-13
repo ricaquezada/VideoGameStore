@@ -29,6 +29,7 @@ CREATE TABLE cliente (
 -- Videojuegos.
 -- id_tipo: 1 = Físico, 2 = Digital, 3 = Coleccionista.
 -- codigo: 3 letras de A-Z y 3 números (AAA999, por ejemplo ZEL001). Es único y no se modifica.
+-- estado: Ingresado, Disponible, Vendido (en ese orden). Todo registro nuevo empieza en Ingresado.
 -- condicion e idioma se usan solo en Físico.
 -- tamano_descarga y tienda_digital se usan solo en Digital.
 -- extras y reservado se usan solo en Coleccionista.
@@ -40,6 +41,7 @@ CREATE TABLE videojuego (
     nombre           VARCHAR(100)  NOT NULL,
     precio           INT           NOT NULL,
     id_tipo          INT           NOT NULL,
+    estado           VARCHAR(20)   NOT NULL DEFAULT 'Ingresado',
     condicion        VARCHAR(20)   NULL,
     tamano_descarga  DECIMAL(5,2)  NULL,
     extras           VARCHAR(150)  NULL,
@@ -54,6 +56,8 @@ CREATE TABLE videojuego (
         REFERENCES cliente (id_cliente),
     CONSTRAINT ck_videojuego_precio CHECK (precio > 0),
     CONSTRAINT ck_videojuego_tipo CHECK (id_tipo BETWEEN 1 AND 3),
+    CONSTRAINT ck_videojuego_estado CHECK (
+        estado IN ('Ingresado', 'Disponible', 'Vendido')),
     CONSTRAINT ck_videojuego_tamano CHECK (tamano_descarga IS NULL OR tamano_descarga > 0),
     CONSTRAINT ck_videojuego_idioma CHECK (idioma IS NULL
         OR idioma IN ('Español', 'Inglés', 'Multilenguaje')),
@@ -75,11 +79,11 @@ INSERT INTO plataforma (nombre) VALUES ('SWITCH');
 INSERT INTO cliente (rut, nombre, correo) VALUES ('12.345.678-9', 'Ana Pérez', 'ana.perez@correo.cl');
 INSERT INTO cliente (rut, nombre, correo) VALUES ('9.876.543-2', 'Luis Soto', 'luis.soto@correo.cl');
 
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
-VALUES (4, 1, 'ZEL001', 'The Legend of Zelda: Tears of the Kingdom', 59990, 1, 'Nuevo', NULL, NULL, NULL, 'Español', NULL);
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
-VALUES (2, 1, 'GTA002', 'Grand Theft Auto VI', 79990, 2, NULL, 150.00, NULL, NULL, NULL, 'PlayStation Store');
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
-VALUES (1, 2, 'COD003', 'Call of Duty: Modern Warfare 4', 69990, 2, NULL, 80.00, NULL, NULL, NULL, 'Steam');
-INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
-VALUES (3, 2, 'GOW004', 'Gears of War: E-Day Collector''s Edition', 129990, 3, NULL, NULL, 'Placas metálicas COG a escala 1:1, SteelBook, lámina de arte y fotografía de los personajes', TRUE, NULL, NULL);
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, estado, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (4, 1, 'ZEL001', 'The Legend of Zelda: Tears of the Kingdom', 59990, 1, 'Disponible', 'Nuevo', NULL, NULL, NULL, 'Español', NULL);
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, estado, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (2, 1, 'GTA002', 'Grand Theft Auto VI', 79990, 2, 'Disponible', NULL, 150.00, NULL, NULL, NULL, 'PlayStation Store');
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, estado, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (1, 2, 'COD003', 'Call of Duty: Modern Warfare 4', 69990, 2, 'Disponible', NULL, 80.00, NULL, NULL, NULL, 'Steam');
+INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, id_tipo, estado, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital)
+VALUES (3, 2, 'GOW004', 'Gears of War: E-Day Collector''s Edition', 129990, 3, 'Ingresado', NULL, NULL, 'Placas metálicas COG a escala 1:1, SteelBook, lámina de arte y fotografía de los personajes', TRUE, NULL, NULL);

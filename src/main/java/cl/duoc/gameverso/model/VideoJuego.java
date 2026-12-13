@@ -2,6 +2,8 @@ package cl.duoc.gameverso.model;
 
 public abstract class VideoJuego implements Calculable {
 
+    public static final String ESTADO_INICIAL = "Ingresado";
+
     private static final String MENSAJE_CODIGO =
             "El código debe tener 3 letras de A a Z y 3 números, por ejemplo ZEL001.";
 
@@ -9,12 +11,14 @@ public abstract class VideoJuego implements Calculable {
     private final String codigo;
     private String nombre;
     private int precio;
+    private String estado;
     private Plataforma plataforma;
     private Cliente cliente;
 
     protected VideoJuego(String codigo, String nombre, int precio,
                          Plataforma plataforma, Cliente cliente) {
         this.codigo = validarCodigo(codigo);
+        this.estado = ESTADO_INICIAL;
         setNombre(nombre);
         setPrecio(precio);
         setPlataforma(plataforma);
@@ -84,6 +88,28 @@ public abstract class VideoJuego implements Calculable {
             throw new IllegalArgumentException("Precio debe ser mayor a 0");
         }
         this.precio = precio;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        if (estado == null || estado.isBlank()) {
+            throw new IllegalArgumentException("El estado es obligatorio.");
+        }
+
+        String texto = estado.trim();
+        switch (texto) {
+            case "Ingresado":
+            case "Disponible":
+            case "Vendido":
+                this.estado = texto;
+                break;
+            default:
+                throw new IllegalArgumentException(
+                        "El estado debe ser Ingresado, Disponible o Vendido.");
+        }
     }
 
     public Plataforma getPlataforma() {

@@ -37,6 +37,14 @@ El código de cada videojuego tiene el formato **3 letras de A a Z + 3 números*
 - No se repite: la tabla `videojuego` tiene una restricción `UNIQUE` sobre `codigo`.
 - No se puede modificar después de registrado: al seleccionar un juego el campo queda bloqueado y la sentencia `UPDATE` no incluye la columna `codigo`.
 
+## Estado del videojuego
+
+Los estados, en orden, son:
+
+**Ingresado → Disponible → Vendido**
+
+Todo videojuego nuevo se registra en **Ingresado**. El estado se muestra en la tabla principal y en el detalle, y puede actualizarse al editar el videojuego.
+
 ## Diseño orientado a objetos
 
 - `VideoJuego` es la clase base abstracta con los datos comunes (código, nombre, precio, plataforma y cliente).

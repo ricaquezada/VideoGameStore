@@ -20,6 +20,7 @@ public class DetalleController {
     @FXML private Label lblCodigo;
     @FXML private Label lblNombre;
     @FXML private Label lblTipo;
+    @FXML private Label lblEstado;
     @FXML private Label lblPlataforma;
     @FXML private Label lblCliente;
     @FXML private Label lblPrecio;
@@ -33,6 +34,7 @@ public class DetalleController {
         lblCodigo.setText(juego.getCodigo());
         lblNombre.setText(juego.getNombre());
         lblTipo.setText(juego.getTipo());
+        lblEstado.setText(juego.getEstado());
         lblPlataforma.setText(juego.getPlataforma().getNombre());
         Tema.aplicarEtiquetaPlataforma(
                 lblPlataforma, EstiloPlataforma.colorDe(juego.getPlataforma()));

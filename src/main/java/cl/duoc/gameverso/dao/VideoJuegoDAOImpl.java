@@ -32,7 +32,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             conexion = ConexionBD.getConnection();
 
             String sql = "SELECT id, id_plataforma, id_cliente, codigo, nombre, precio, "
-                    + "id_tipo, condicion, tamano_descarga, extras, reservado, "
+                    + "id_tipo, estado, condicion, tamano_descarga, extras, reservado, "
                     + "idioma, tienda_digital "
                     + "FROM videojuego ORDER BY id";
 
@@ -67,6 +67,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 }
 
                 juego.setId(resultado.getInt("id"));
+                juego.setEstado(resultado.getString("estado"));
                 lista.add(juego);
             }
 
@@ -155,8 +156,8 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             conexion = ConexionBD.getConnection();
 
             String sql = "INSERT INTO videojuego (id_plataforma, id_cliente, codigo, nombre, precio, "
-                    + "id_tipo, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                    + "id_tipo, estado, condicion, tamano_descarga, extras, reservado, idioma, tienda_digital) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
             sentencia = conexion.prepareStatement(sql);
 
@@ -169,30 +170,33 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             if (juego instanceof JuegoFisico) {
                 JuegoFisico fisico = (JuegoFisico) juego;
                 sentencia.setInt(6, 1);
-                sentencia.setString(7, fisico.getCondicion());
-                sentencia.setObject(8, null);
+                sentencia.setString(7, juego.getEstado());
+                sentencia.setString(8, fisico.getCondicion());
                 sentencia.setObject(9, null);
                 sentencia.setObject(10, null);
-                sentencia.setString(11, fisico.getIdioma());
-                sentencia.setObject(12, null);
+                sentencia.setObject(11, null);
+                sentencia.setString(12, fisico.getIdioma());
+                sentencia.setObject(13, null);
             } else if (juego instanceof JuegoDigital) {
                 JuegoDigital digital = (JuegoDigital) juego;
                 sentencia.setInt(6, 2);
-                sentencia.setObject(7, null);
-                sentencia.setDouble(8, digital.getTamannoDescarga());
-                sentencia.setObject(9, null);
+                sentencia.setString(7, juego.getEstado());
+                sentencia.setObject(8, null);
+                sentencia.setDouble(9, digital.getTamannoDescarga());
                 sentencia.setObject(10, null);
                 sentencia.setObject(11, null);
-                sentencia.setString(12, digital.getTiendaDigital());
+                sentencia.setObject(12, null);
+                sentencia.setString(13, digital.getTiendaDigital());
             } else {
                 JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
                 sentencia.setInt(6, 3);
-                sentencia.setObject(7, null);
+                sentencia.setString(7, juego.getEstado());
                 sentencia.setObject(8, null);
-                sentencia.setString(9, coleccion.getExtra());
-                sentencia.setBoolean(10, coleccion.isReservado());
-                sentencia.setObject(11, null);
+                sentencia.setObject(9, null);
+                sentencia.setString(10, coleccion.getExtra());
+                sentencia.setBoolean(11, coleccion.isReservado());
                 sentencia.setObject(12, null);
+                sentencia.setObject(13, null);
             }
 
             int filas = sentencia.executeUpdate();
@@ -225,7 +229,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             conexion = ConexionBD.getConnection();
 
             String sql = "UPDATE videojuego SET id_plataforma = ?, id_cliente = ?, "
-                    + "nombre = ?, precio = ?, id_tipo = ?, condicion = ?, tamano_descarga = ?, "
+                    + "nombre = ?, precio = ?, id_tipo = ?, estado = ?, condicion = ?, tamano_descarga = ?, "
                     + "extras = ?, reservado = ?, idioma = ?, tienda_digital = ? WHERE id = ?";
 
             sentencia = conexion.prepareStatement(sql);
@@ -238,33 +242,36 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
             if (juego instanceof JuegoFisico) {
                 JuegoFisico fisico = (JuegoFisico) juego;
                 sentencia.setInt(5, 1);
-                sentencia.setString(6, fisico.getCondicion());
-                sentencia.setObject(7, null);
+                sentencia.setString(6, juego.getEstado());
+                sentencia.setString(7, fisico.getCondicion());
                 sentencia.setObject(8, null);
                 sentencia.setObject(9, null);
-                sentencia.setString(10, fisico.getIdioma());
-                sentencia.setObject(11, null);
+                sentencia.setObject(10, null);
+                sentencia.setString(11, fisico.getIdioma());
+                sentencia.setObject(12, null);
             } else if (juego instanceof JuegoDigital) {
                 JuegoDigital digital = (JuegoDigital) juego;
                 sentencia.setInt(5, 2);
-                sentencia.setObject(6, null);
-                sentencia.setDouble(7, digital.getTamannoDescarga());
-                sentencia.setObject(8, null);
+                sentencia.setString(6, juego.getEstado());
+                sentencia.setObject(7, null);
+                sentencia.setDouble(8, digital.getTamannoDescarga());
                 sentencia.setObject(9, null);
                 sentencia.setObject(10, null);
-                sentencia.setString(11, digital.getTiendaDigital());
+                sentencia.setObject(11, null);
+                sentencia.setString(12, digital.getTiendaDigital());
             } else {
                 JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
                 sentencia.setInt(5, 3);
-                sentencia.setObject(6, null);
+                sentencia.setString(6, juego.getEstado());
                 sentencia.setObject(7, null);
-                sentencia.setString(8, coleccion.getExtra());
-                sentencia.setBoolean(9, coleccion.isReservado());
-                sentencia.setObject(10, null);
+                sentencia.setObject(8, null);
+                sentencia.setString(9, coleccion.getExtra());
+                sentencia.setBoolean(10, coleccion.isReservado());
                 sentencia.setObject(11, null);
+                sentencia.setObject(12, null);
             }
 
-            sentencia.setInt(12, juego.getId());
+            sentencia.setInt(13, juego.getId());
 
             int filas = sentencia.executeUpdate();
             if (filas == 0) {

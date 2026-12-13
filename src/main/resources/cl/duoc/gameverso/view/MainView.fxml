@@ -31,14 +31,15 @@
     <center>
         <TableView fx:id="tblJuegos">
             <columns>
-                <TableColumn fx:id="colCodigo" prefWidth="70" text="Código" />
-                <TableColumn fx:id="colNombre" prefWidth="160" text="Nombre" />
-                <TableColumn fx:id="colTipo" prefWidth="80" text="Tipo" />
-                <TableColumn fx:id="colCliente" prefWidth="120" text="Cliente" />
-                <TableColumn fx:id="colPlataforma" prefWidth="100" text="Plataforma" />
-                <TableColumn fx:id="colDetalle" prefWidth="140" text="Dato propio" />
-                <TableColumn fx:id="colPrecio" prefWidth="70" text="Precio" />
-                <TableColumn fx:id="colPrecioFinal" prefWidth="80" text="Precio final" />
+                <TableColumn fx:id="colCodigo" prefWidth="60" text="Código" />
+                <TableColumn fx:id="colNombre" prefWidth="130" text="Nombre" />
+                <TableColumn fx:id="colTipo" prefWidth="70" text="Tipo" />
+                <TableColumn fx:id="colCliente" prefWidth="105" text="Cliente" />
+                <TableColumn fx:id="colEstado" prefWidth="85" text="Estado" />
+                <TableColumn fx:id="colPlataforma" prefWidth="85" text="Plataforma" />
+                <TableColumn fx:id="colDetalle" prefWidth="120" text="Dato propio" />
+                <TableColumn fx:id="colPrecio" prefWidth="65" text="Precio" />
+                <TableColumn fx:id="colPrecioFinal" prefWidth="75" text="Precio final" />
             </columns>
         </TableView>
     </center>
@@ -76,12 +77,16 @@
                 <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                 <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
-                <Label fx:id="lblDetalle" text="Condición:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
 
-                <Label fx:id="lblDetalle2" text="Idioma:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
-                <ComboBox fx:id="cmbDetalle2" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <Label fx:id="lblDetalle" text="Condición:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                <Label fx:id="lblDetalle2" text="Idioma:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                <ComboBox fx:id="cmbDetalle2" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8" />
             <rowConstraints>
+               <RowConstraints />
                <RowConstraints />
                <RowConstraints />
                <RowConstraints />

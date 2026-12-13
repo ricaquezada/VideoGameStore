@@ -50,6 +50,7 @@ public class MainController {
     @FXML private TableColumn<VideoJuego, String> colNombre;
     @FXML private TableColumn<VideoJuego, String> colTipo;
     @FXML private TableColumn<VideoJuego, String> colCliente;
+    @FXML private TableColumn<VideoJuego, String> colEstado;
     @FXML private TableColumn<VideoJuego, String> colPlataforma;
     @FXML private TableColumn<VideoJuego, String> colDetalle;
     @FXML private TableColumn<VideoJuego, Integer> colPrecio;
@@ -61,6 +62,7 @@ public class MainController {
     @FXML private ComboBox<Plataforma> cmbPlataforma;
     @FXML private ComboBox<Cliente> cmbCliente;
     @FXML private ComboBox<String> cmbTipo;
+    @FXML private ComboBox<String> cmbEstado;
     @FXML private TextField txtDetalle;
     @FXML private Label lblDetalle;
     @FXML private Label lblDetalle2;
@@ -87,6 +89,8 @@ public class MainController {
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
         colCliente.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getCliente().getNombre()));
+        colEstado.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getEstado()));
         colPlataforma.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getPlataforma().getNombre()));
         colDetalle.setCellValueFactory(c -> new SimpleStringProperty(detalleDe(c.getValue())));
@@ -105,6 +109,11 @@ public class MainController {
         cmbTipo.setItems(FXCollections.observableArrayList("Fisico", "Digital", "Coleccionista"));
         cmbTipo.valueProperty().addListener((obs, anterior, actual) ->
                 actualizarEtiquetaDetalle(actual));
+
+        cmbEstado.setItems(FXCollections.observableArrayList(
+                VideoJuego.ESTADO_INICIAL, "Disponible", "Vendido"));
+        cmbEstado.setValue(VideoJuego.ESTADO_INICIAL);
+        cmbEstado.setDisable(true);
 
         cmbPlataforma.valueProperty().addListener((obs, anterior, actual) ->
                 Tema.aplicarColorCombo(cmbPlataforma, EstiloPlataforma.colorDe(actual)));
@@ -244,6 +253,7 @@ public class MainController {
     public void agregar() {
         try {
             VideoJuego juego = leerFormulario();
+            juego.setEstado(VideoJuego.ESTADO_INICIAL);
             repository.agregar(juego);
             cargarDatos();
             limpiar();
@@ -265,6 +275,7 @@ public class MainController {
         try {
             VideoJuego juego = leerFormulario();
             juego.setId(seleccionado.getId());
+            juego.setEstado(cmbEstado.getValue());
             repository.actualizar(juego);
             cargarDatos();
             limpiar();
@@ -305,6 +316,8 @@ public class MainController {
         cmbCliente.setValue(null);
         cmbTipo.setValue(null);
         chkReservado.setSelected(false);
+        cmbEstado.setValue(VideoJuego.ESTADO_INICIAL);
+        cmbEstado.setDisable(true);
         tblJuegos.getSelectionModel().clearSelection();
         actualizarEtiquetaDetalle(null);
         lblTituloFormulario.setText("Datos del videojuego");
@@ -469,6 +482,8 @@ public class MainController {
         txtNombre.setText(juego.getNombre());
         txtPrecio.setText(String.valueOf(juego.getPrecio()));
         cmbTipo.setValue(juego.getTipo());
+        cmbEstado.setValue(juego.getEstado());
+        cmbEstado.setDisable(false);
 
         for (Plataforma plataforma : cmbPlataforma.getItems()) {
             if (plataforma.getId() == juego.getPlataforma().getId()) {
