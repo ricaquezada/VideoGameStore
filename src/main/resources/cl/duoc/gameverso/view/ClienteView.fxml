@@ -11,13 +11,14 @@
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="panelCliente"
       fx:controller="cl.duoc.gameverso.controller.ClienteController"
       prefWidth="430" spacing="12">
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
 
-    <Label text="Nuevo cliente" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <Label fx:id="lblTitulo" text="Nuevo cliente"/>
 
     <GridPane hgap="10" vgap="8">
         <columnConstraints>

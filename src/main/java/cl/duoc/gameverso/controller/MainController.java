@@ -9,7 +9,10 @@ import cl.duoc.gameverso.model.JuegoFisico;
 import cl.duoc.gameverso.model.Plataforma;
 import cl.duoc.gameverso.model.VideoJuego;
 import cl.duoc.gameverso.repository.VideoJuegoRepository;
+import cl.duoc.gameverso.util.EstiloPlataforma;
+import cl.duoc.gameverso.util.Tema;
 
+import javafx.application.Platform;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -23,11 +26,17 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuBar;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -56,6 +65,11 @@ public class MainController {
     @FXML private Label lblDetalle;
     @FXML private CheckBox chkReservado;
 
+    @FXML private MenuBar menuBar;
+    @FXML private HBox barraBusqueda;
+    @FXML private VBox panelFormulario;
+    @FXML private Label lblBuscar;
+    @FXML private Label lblTituloFormulario;
     @FXML private Label lblMensaje;
 
     private final VideoJuegoRepository repository =
@@ -90,6 +104,9 @@ public class MainController {
         cmbTipo.valueProperty().addListener((obs, anterior, actual) ->
                 actualizarEtiquetaDetalle(actual));
 
+        cmbPlataforma.valueProperty().addListener((obs, anterior, actual) ->
+                Tema.aplicarColorCombo(cmbPlataforma, EstiloPlataforma.colorDe(actual)));
+
         tblJuegos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> {
             if (actual != null) {
                 mostrarEnFormulario(actual);
@@ -97,7 +114,19 @@ public class MainController {
         });
 
         tblJuegos.setRowFactory(tabla -> {
-            TableRow<VideoJuego> fila = new TableRow<>();
+            TableRow<VideoJuego> fila = new TableRow<>() {
+                @Override
+                protected void updateItem(VideoJuego juego, boolean vacia) {
+                    super.updateItem(juego, vacia);
+                    actualizarColorFila(this);
+                }
+            };
+
+            fila.selectedProperty().addListener((obs, anterior, actual) ->
+                    actualizarColorFila(fila));
+            fila.hoverProperty().addListener((obs, anterior, actual) ->
+                    actualizarColorFila(fila));
+
             fila.setOnMouseClicked(evento -> {
                 if (evento.getClickCount() == 2 && !fila.isEmpty()) {
                     abrirDetalleDe(fila.getItem());
@@ -110,6 +139,53 @@ public class MainController {
         cargarPlataformas();
         cargarClientes();
         cargarDatos();
+
+        Platform.runLater(this::aplicarTema);
+    }
+
+    private void aplicarTema() {
+        if (tblJuegos.getScene() == null) {
+            return;
+        }
+
+        Parent raiz = tblJuegos.getScene().getRoot();
+        if (raiz instanceof Region region) {
+            Tema.aplicarFondoVentana(region);
+        }
+
+        Tema.aplicarMenu(menuBar);
+        Tema.aplicarBarraBusqueda(barraBusqueda, lblBuscar);
+        Tema.aplicarPanelFormulario(panelFormulario);
+        Tema.aplicarTabla(tblJuegos);
+        Tema.aplicarBotones(raiz);
+        Tema.aplicarCamposTexto(raiz);
+        Tema.aplicarCombos(raiz);
+        Tema.aplicarEtiquetaMensaje(lblMensaje);
+        Tema.aplicarColorCombo(cmbPlataforma, EstiloPlataforma.colorDe(cmbPlataforma.getValue()));
+
+        lblTituloFormulario.setFont(Font.font("System", FontWeight.BOLD, 12));
+    }
+
+    private void actualizarColorFila(TableRow<VideoJuego> fila) {
+        VideoJuego juego = fila.getItem();
+        if (juego == null) {
+            fila.setBackground(null);
+            return;
+        }
+
+        Color color = EstiloPlataforma.colorDe(juego.getPlataforma());
+        if (color == null) {
+            fila.setBackground(null);
+            return;
+        }
+
+        if (fila.isSelected()) {
+            color = EstiloPlataforma.colorSeleccionado(color);
+        } else if (fila.isHover()) {
+            color = EstiloPlataforma.colorHover(color);
+        }
+
+        fila.setBackground(Tema.fondo(color));
     }
 
     private void cargarDatos() {
@@ -236,6 +312,7 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/cl/duoc/gameverso/view/ClienteView.fxml"));
             Parent root = loader.load();
+            Tema.aplicarVentanaSecundaria(root);
 
             ClienteController controller = loader.getController();
             controller.configurar(repository);
@@ -301,6 +378,7 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/cl/duoc/gameverso/view/DetalleView.fxml"));
             Parent root = loader.load();
+            Tema.aplicarVentanaSecundaria(root);
 
             DetalleController controller = loader.getController();
             controller.mostrar(juego);
@@ -416,17 +494,17 @@ public class MainController {
             txtDetalle.setPromptText("Ej: Figura, artbook y steelbook");
         } else {
             lblDetalle.setText("Condición:");
-            txtDetalle.setPromptText("Nuevo o Usado");
+            txtDetalle.setPromptText("");
         }
     }
 
     private void mostrarMensaje(String mensaje) {
-        lblMensaje.setTextFill(Color.BLACK);
+        lblMensaje.setTextFill(Tema.BLANCO);
         lblMensaje.setText(mensaje);
     }
 
     private void mostrarError(String mensaje) {
-        lblMensaje.setTextFill(Color.RED);
+        lblMensaje.setTextFill(Tema.ERROR);
         lblMensaje.setText(mensaje);
     }
 }

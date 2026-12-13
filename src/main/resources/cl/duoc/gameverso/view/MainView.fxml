@@ -1,46 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.gameverso.controller.MainController">
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gameverso.controller.MainController">
 
     <top>
         <VBox>
-            <MenuBar>
+            <MenuBar fx:id="menuBar">
                 <Menu text="Archivo">
-                    <MenuItem text="Salir" onAction="#salir"/>
+                    <MenuItem onAction="#salir" text="Salir" />
                 </Menu>
                 <Menu text="Ayuda">
-                    <MenuItem text="Acerca de VideoGameStore" onAction="#abrirAcercaDe"/>
+                    <MenuItem onAction="#abrirAcercaDe" text="Acerca de VideoGameStore" />
                 </Menu>
             </MenuBar>
-            <HBox alignment="CENTER_LEFT" spacing="10">
+            <HBox fx:id="barraBusqueda" alignment="CENTER_LEFT" spacing="10">
                 <padding>
-                    <Insets top="10" right="10" bottom="10" left="10"/>
+                    <Insets bottom="10" left="10" right="10" top="10" />
                 </padding>
-                <Label text="Buscar:"/>
-                <TextField fx:id="txtBuscar"
-                           promptText="Nombre, código, tipo, plataforma o cliente..."
-                           HBox.hgrow="ALWAYS"/>
-                <Button text="Ver detalle" onAction="#abrirDetalle"/>
+                <Label fx:id="lblBuscar" text="Buscar:" />
+                <TextField fx:id="txtBuscar" promptText="Nombre, código, tipo, plataforma o cliente..." HBox.hgrow="ALWAYS" />
+                <Button onAction="#abrirDetalle" text="Ver detalle" />
             </HBox>
         </VBox>
     </top>
@@ -48,73 +31,84 @@
     <center>
         <TableView fx:id="tblJuegos">
             <columns>
-                <TableColumn fx:id="colCodigo" text="Código" prefWidth="70"/>
-                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160"/>
-                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
-                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="120"/>
-                <TableColumn fx:id="colPlataforma" text="Plataforma" prefWidth="100"/>
-                <TableColumn fx:id="colDetalle" text="Dato propio" prefWidth="140"/>
-                <TableColumn fx:id="colPrecio" text="Precio" prefWidth="70"/>
-                <TableColumn fx:id="colPrecioFinal" text="Precio final" prefWidth="80"/>
+                <TableColumn fx:id="colCodigo" prefWidth="70" text="Código" />
+                <TableColumn fx:id="colNombre" prefWidth="160" text="Nombre" />
+                <TableColumn fx:id="colTipo" prefWidth="80" text="Tipo" />
+                <TableColumn fx:id="colCliente" prefWidth="120" text="Cliente" />
+                <TableColumn fx:id="colPlataforma" prefWidth="100" text="Plataforma" />
+                <TableColumn fx:id="colDetalle" prefWidth="140" text="Dato propio" />
+                <TableColumn fx:id="colPrecio" prefWidth="70" text="Precio" />
+                <TableColumn fx:id="colPrecioFinal" prefWidth="80" text="Precio final" />
             </columns>
         </TableView>
     </center>
 
     <right>
-        <VBox prefWidth="340" spacing="8">
+        <VBox fx:id="panelFormulario" prefWidth="340" spacing="8">
             <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
+                <Insets bottom="10" left="10" right="10" top="10" />
             </padding>
-            <Label text="Datos del videojuego" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblTituloFormulario" text="Datos del videojuego" />
             <GridPane hgap="8" vgap="8">
                 <columnConstraints>
-                    <ColumnConstraints minWidth="90"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="90" />
+                    <ColumnConstraints hgrow="ALWAYS" />
                 </columnConstraints>
 
-                <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                <Label text="Precio:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                <TextField fx:id="txtPrecio" promptText="19990" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Precio:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtPrecio" promptText="19990" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                <Label text="Plataforma:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                <ComboBox fx:id="cmbPlataforma" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Plataforma:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <ComboBox fx:id="cmbPlataforma" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-                <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
                 <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="4">
-                    <ComboBox fx:id="cmbCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                    <Button text="Nuevo cliente" minWidth="110" onAction="#nuevoCliente"/>
+                    <ComboBox fx:id="cmbCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                    <Button minWidth="110" onAction="#nuevoCliente" text="Nuevo cliente" />
                 </HBox>
 
-                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
-                <Label fx:id="lblDetalle" text="Condición:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
-                <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                <Label fx:id="lblDetalle" text="Condición:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
             </GridPane>
 
-            <CheckBox fx:id="chkReservado" text="Reservado (solo coleccionista)"/>
+            <CheckBox fx:id="chkReservado" text="Reservado (solo coleccionista)" />
 
             <HBox spacing="8">
-                <Button text="Agregar" onAction="#agregar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                <Button text="Actualizar" onAction="#actualizar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button maxWidth="Infinity" onAction="#agregar" text="Agregar" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#actualizar" text="Actualizar" HBox.hgrow="ALWAYS" />
             </HBox>
             <HBox spacing="8">
-                <Button text="Eliminar" onAction="#eliminar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                <Button text="Limpiar" onAction="#limpiar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button maxWidth="Infinity" onAction="#eliminar" text="Eliminar" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#limpiar" text="Limpiar" HBox.hgrow="ALWAYS" />
             </HBox>
 
-            <Separator/>
-            <Label text="Selecciona una fila de la tabla para cargar sus datos en el formulario."
-                   wrapText="true"/>
+            <Separator />
+            <Label text="Selecciona una fila de la tabla para cargar sus datos en el formulario." wrapText="true" />
+         <effect>
+            <ColorAdjust />
+         </effect>
         </VBox>
     </right>
 
     <bottom>
-        <Label fx:id="lblMensaje" text="Listo." maxWidth="Infinity" style="-fx-padding: 8;"/>
+        <Label fx:id="lblMensaje" maxWidth="Infinity" text="Listo." />
     </bottom>
 </BorderPane>

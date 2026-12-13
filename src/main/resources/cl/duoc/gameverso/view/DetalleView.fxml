@@ -10,6 +10,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="panelDetalle"
       fx:controller="cl.duoc.gameverso.controller.DetalleController"
       prefWidth="460" prefHeight="400" spacing="12">
 
@@ -17,7 +18,7 @@
         <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
 
-    <Label fx:id="lblTitulo" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Label fx:id="lblTitulo"/>
 
     <GridPane hgap="12" vgap="10">
         <columnConstraints>

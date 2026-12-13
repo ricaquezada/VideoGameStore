@@ -8,10 +8,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 public class ClienteController {
 
+    @FXML private Label lblTitulo;
     @FXML private TextField txtRut;
     @FXML private TextField txtNombre;
     @FXML private TextField txtCorreo;
@@ -19,6 +22,11 @@ public class ClienteController {
 
     private VideoJuegoRepository repository;
     private Cliente clienteCreado;
+
+    @FXML
+    public void initialize() {
+        lblTitulo.setFont(Font.font("System", FontWeight.BOLD, 16));
+    }
 
     public void configurar(VideoJuegoRepository repository) {
         this.repository = repository;
