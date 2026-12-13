@@ -1,19 +1,20 @@
 package cl.duoc.gameverso.model;
 
 public abstract class VideoJuego implements Calculable {
+
+    private static final String MENSAJE_CODIGO =
+            "El código debe tener 3 letras de A a Z y 3 números, por ejemplo ZEL001.";
+
     private int id;
-    private String codigo;
+    private final String codigo;
     private String nombre;
     private int precio;
     private Plataforma plataforma;
     private Cliente cliente;
 
-    public VideoJuego() {
-    }
-
     protected VideoJuego(String codigo, String nombre, int precio,
                          Plataforma plataforma, Cliente cliente) {
-        setCodigo(codigo);
+        this.codigo = validarCodigo(codigo);
         setNombre(nombre);
         setPrecio(precio);
         setPlataforma(plataforma);
@@ -35,11 +36,32 @@ public abstract class VideoJuego implements Calculable {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
-        if(codigo == null || codigo.isBlank()) {
-            throw new IllegalArgumentException("Codigo no puede estar vacio");
+    private static String validarCodigo(String codigo) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("El código es obligatorio.");
         }
-        this.codigo = codigo;
+
+        String texto = codigo.trim().toUpperCase();
+
+        if (texto.length() != 6) {
+            throw new IllegalArgumentException(MENSAJE_CODIGO);
+        }
+
+        for (int i = 0; i < 3; i++) {
+            char letra = texto.charAt(i);
+            if (letra < 'A' || letra > 'Z') {
+                throw new IllegalArgumentException(MENSAJE_CODIGO);
+            }
+        }
+
+        for (int i = 3; i < 6; i++) {
+            char numero = texto.charAt(i);
+            if (numero < '0' || numero > '9') {
+                throw new IllegalArgumentException(MENSAJE_CODIGO);
+            }
+        }
+
+        return texto;
     }
 
     public String getNombre() {

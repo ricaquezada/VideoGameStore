@@ -28,6 +28,7 @@ CREATE TABLE cliente (
 
 -- Videojuegos.
 -- id_tipo: 1 = Físico, 2 = Digital, 3 = Coleccionista.
+-- codigo: 3 letras de A-Z y 3 números (AAA999, por ejemplo ZEL001). Es único y no se modifica.
 -- condicion e idioma se usan solo en Físico.
 -- tamano_descarga y tienda_digital se usan solo en Digital.
 -- extras y reservado se usan solo en Coleccionista.

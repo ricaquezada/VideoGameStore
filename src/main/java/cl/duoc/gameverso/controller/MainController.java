@@ -295,6 +295,7 @@ public class MainController {
 
     @FXML
     public void limpiar() {
+        txtCodigo.setEditable(true);
         txtCodigo.clear();
         txtNombre.clear();
         txtPrecio.clear();
@@ -306,6 +307,7 @@ public class MainController {
         chkReservado.setSelected(false);
         tblJuegos.getSelectionModel().clearSelection();
         actualizarEtiquetaDetalle(null);
+        lblTituloFormulario.setText("Datos del videojuego");
         txtCodigo.requestFocus();
     }
 
@@ -462,6 +464,8 @@ public class MainController {
 
     private void mostrarEnFormulario(VideoJuego juego) {
         txtCodigo.setText(juego.getCodigo());
+        txtCodigo.setEditable(false);
+        lblTituloFormulario.setText("Editando videojuego (código no modificable)");
         txtNombre.setText(juego.getNombre());
         txtPrecio.setText(String.valueOf(juego.getPrecio()));
         cmbTipo.setValue(juego.getTipo());

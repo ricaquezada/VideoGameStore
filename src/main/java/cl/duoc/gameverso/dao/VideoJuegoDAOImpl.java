@@ -200,6 +200,14 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
                 throw new PersitenciaException("No se pudo insertar el videojuego");
             }
 
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new PersitenciaException(
+                        "Ya existe un videojuego con el código " + juego.getCodigo()
+                                + ". Usa otro código.", e);
+            }
+            throw new PersitenciaException(
+                    "No se pudo registrar el videojuego en la base de datos", e);
         } catch (SQLException e) {
             throw new PersitenciaException("No se pudo registrar el videojuego en la base de datos", e);
         } finally {
@@ -216,7 +224,7 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
         try {
             conexion = ConexionBD.getConnection();
 
-            String sql = "UPDATE videojuego SET id_plataforma = ?, id_cliente = ?, codigo = ?, "
+            String sql = "UPDATE videojuego SET id_plataforma = ?, id_cliente = ?, "
                     + "nombre = ?, precio = ?, id_tipo = ?, condicion = ?, tamano_descarga = ?, "
                     + "extras = ?, reservado = ?, idioma = ?, tienda_digital = ? WHERE id = ?";
 
@@ -224,40 +232,39 @@ public class VideoJuegoDAOImpl implements VideoJuegoDAO {
 
             sentencia.setInt(1, juego.getPlataforma().getId());
             sentencia.setInt(2, juego.getCliente().getId());
-            sentencia.setString(3, juego.getCodigo());
-            sentencia.setString(4, juego.getNombre());
-            sentencia.setInt(5, juego.getPrecio());
+            sentencia.setString(3, juego.getNombre());
+            sentencia.setInt(4, juego.getPrecio());
 
             if (juego instanceof JuegoFisico) {
                 JuegoFisico fisico = (JuegoFisico) juego;
-                sentencia.setInt(6, 1);
-                sentencia.setString(7, fisico.getCondicion());
+                sentencia.setInt(5, 1);
+                sentencia.setString(6, fisico.getCondicion());
+                sentencia.setObject(7, null);
                 sentencia.setObject(8, null);
                 sentencia.setObject(9, null);
-                sentencia.setObject(10, null);
-                sentencia.setString(11, fisico.getIdioma());
-                sentencia.setObject(12, null);
+                sentencia.setString(10, fisico.getIdioma());
+                sentencia.setObject(11, null);
             } else if (juego instanceof JuegoDigital) {
                 JuegoDigital digital = (JuegoDigital) juego;
-                sentencia.setInt(6, 2);
-                sentencia.setObject(7, null);
-                sentencia.setDouble(8, digital.getTamannoDescarga());
+                sentencia.setInt(5, 2);
+                sentencia.setObject(6, null);
+                sentencia.setDouble(7, digital.getTamannoDescarga());
+                sentencia.setObject(8, null);
                 sentencia.setObject(9, null);
                 sentencia.setObject(10, null);
-                sentencia.setObject(11, null);
-                sentencia.setString(12, digital.getTiendaDigital());
+                sentencia.setString(11, digital.getTiendaDigital());
             } else {
                 JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
-                sentencia.setInt(6, 3);
+                sentencia.setInt(5, 3);
+                sentencia.setObject(6, null);
                 sentencia.setObject(7, null);
-                sentencia.setObject(8, null);
-                sentencia.setString(9, coleccion.getExtra());
-                sentencia.setBoolean(10, coleccion.isReservado());
+                sentencia.setString(8, coleccion.getExtra());
+                sentencia.setBoolean(9, coleccion.isReservado());
+                sentencia.setObject(10, null);
                 sentencia.setObject(11, null);
-                sentencia.setObject(12, null);
             }
 
-            sentencia.setInt(13, juego.getId());
+            sentencia.setInt(12, juego.getId());
 
             int filas = sentencia.executeUpdate();
             if (filas == 0) {

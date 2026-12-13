@@ -29,6 +29,14 @@ Cada tipo tiene al menos dos datos propios:
 | Digital | Tamaño de descarga y tienda digital |
 | Coleccionista | Extras y reservado |
 
+## Identificador único
+
+El código de cada videojuego tiene el formato **3 letras de A a Z + 3 números**, por ejemplo `ZEL001` o `GTA002`.
+
+- Se guarda siempre en mayúsculas.
+- No se repite: la tabla `videojuego` tiene una restricción `UNIQUE` sobre `codigo`.
+- No se puede modificar después de registrado: al seleccionar un juego el campo queda bloqueado y la sentencia `UPDATE` no incluye la columna `codigo`.
+
 ## Diseño orientado a objetos
 
 - `VideoJuego` es la clase base abstracta con los datos comunes (código, nombre, precio, plataforma y cliente).

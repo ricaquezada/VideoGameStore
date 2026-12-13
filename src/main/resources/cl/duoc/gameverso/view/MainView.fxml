@@ -56,7 +56,7 @@
                 </columnConstraints>
 
                 <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <TextField fx:id="txtCodigo" promptText="Ej: ZEL001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                 <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                 <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
