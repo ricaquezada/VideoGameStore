@@ -23,6 +23,8 @@
                 </padding>
                 <Label fx:id="lblBuscar" text="Buscar:" />
                 <TextField fx:id="txtBuscar" promptText="Nombre, código, tipo, plataforma o cliente..." HBox.hgrow="ALWAYS" />
+                <Button onAction="#agregar" text="Agregar" />
+                <Button onAction="#editar" text="Editar" />
                 <Button onAction="#abrirDetalle" text="Ver detalle" />
             </HBox>
         </VBox>
@@ -43,80 +45,6 @@
             </columns>
         </TableView>
     </center>
-
-    <right>
-        <VBox fx:id="panelFormulario" prefWidth="340" spacing="8">
-            <padding>
-                <Insets bottom="10" left="10" right="10" top="10" />
-            </padding>
-            <Label fx:id="lblTituloFormulario" text="Datos del videojuego" />
-            <GridPane hgap="8" vgap="8">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="90" />
-                    <ColumnConstraints hgrow="ALWAYS" />
-                </columnConstraints>
-
-                <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                <TextField fx:id="txtCodigo" promptText="Ej: ZEL001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-
-                <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
-                <Label text="Precio:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                <TextField fx:id="txtPrecio" promptText="Entre 1000 y 10000000" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-
-                <Label text="Plataforma:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                <ComboBox fx:id="cmbPlataforma" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-
-                <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="4">
-                    <ComboBox fx:id="cmbCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                    <Button minWidth="110" onAction="#nuevoCliente" text="Nuevo cliente" />
-                </HBox>
-
-                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-
-                <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-
-                <Label fx:id="lblDetalle" text="Condición:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
-                <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                <ComboBox fx:id="cmbCondicion" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-
-                <Label fx:id="lblDetalle2" text="Idioma:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
-                <ComboBox fx:id="cmbDetalle2" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-            <rowConstraints>
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-               <RowConstraints />
-            </rowConstraints>
-            </GridPane>
-
-            <CheckBox fx:id="chkReservado" text="Reservado (solo coleccionista)" />
-
-            <HBox spacing="8">
-                <Button maxWidth="Infinity" onAction="#agregar" text="Agregar" HBox.hgrow="ALWAYS" />
-                <Button maxWidth="Infinity" onAction="#actualizar" text="Actualizar" HBox.hgrow="ALWAYS" />
-            </HBox>
-            <HBox spacing="8">
-                <Button maxWidth="Infinity" onAction="#eliminar" text="Eliminar" HBox.hgrow="ALWAYS" />
-                <Button maxWidth="Infinity" onAction="#limpiar" text="Limpiar" HBox.hgrow="ALWAYS" />
-            </HBox>
-
-            <Separator />
-            <Label text="Selecciona una fila de la tabla para cargar sus datos en el formulario." wrapText="true" />
-         <effect>
-            <ColorAdjust />
-         </effect>
-        </VBox>
-    </right>
 
     <bottom>
         <Label fx:id="lblMensaje" maxWidth="Infinity" text="Listo." />
