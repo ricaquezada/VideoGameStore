@@ -2,6 +2,9 @@ package cl.duoc.gameverso.model;
 
 public class JuegoDigital extends VideoJuego {
 
+    public static final double TAMANO_MINIMO = 0.1;
+    public static final double TAMANO_MAXIMO = 500.0;
+
     private double tamannoDescarga;
     private String tiendaDigital;
 
@@ -17,8 +20,9 @@ public class JuegoDigital extends VideoJuego {
     }
 
     public void setTamannoDescarga(double tamannoDescarga) {
-        if (tamannoDescarga <= 0) {
-            throw new IllegalArgumentException("El tamaño de descarga debe ser mayor a 0");
+        if (!(tamannoDescarga >= TAMANO_MINIMO && tamannoDescarga <= TAMANO_MAXIMO)) {
+            throw new IllegalArgumentException(
+                    "El tamaño de descarga debe estar entre 0.1 y 500 GB.");
         }
         this.tamannoDescarga = tamannoDescarga;
     }
@@ -29,7 +33,7 @@ public class JuegoDigital extends VideoJuego {
 
     public void setTiendaDigital(String tiendaDigital) {
         if (tiendaDigital == null || tiendaDigital.isBlank()) {
-            throw new IllegalArgumentException("La tienda digital no puede estar vacía");
+            throw new IllegalArgumentException("La tienda digital es obligatoria.");
         }
 
         String texto = tiendaDigital.trim();
@@ -43,7 +47,7 @@ public class JuegoDigital extends VideoJuego {
                 break;
             default:
                 throw new IllegalArgumentException(
-                        "La tienda debe ser Steam, Epic Games, PlayStation Store, Xbox Store o Nintendo eShop");
+                        "La tienda debe ser Steam, Epic Games, PlayStation Store, Xbox Store o Nintendo eShop.");
         }
     }
 

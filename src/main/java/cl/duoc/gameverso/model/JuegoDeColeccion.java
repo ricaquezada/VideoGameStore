@@ -2,6 +2,8 @@ package cl.duoc.gameverso.model;
 
 public class JuegoDeColeccion extends VideoJuego implements Reservable{
 
+    private static final int EXTRAS_MAXIMOS = 150;
+
     private String extra;
     private boolean reservado;
 
@@ -18,10 +20,16 @@ public class JuegoDeColeccion extends VideoJuego implements Reservable{
     }
 
     public void setExtra(String extra) {
-        if(extra == null || extra.isBlank()){
-            throw new IllegalArgumentException("Los extras no pueden estar vacios");
+        if (extra == null || extra.isBlank()) {
+            throw new IllegalArgumentException("Los extras son obligatorios.");
         }
-        this.extra = extra.trim();
+
+        String texto = extra.trim();
+        if (texto.length() > EXTRAS_MAXIMOS) {
+            throw new IllegalArgumentException(
+                    "Los extras no pueden superar los " + EXTRAS_MAXIMOS + " caracteres.");
+        }
+        this.extra = texto;
     }
 
     @Override

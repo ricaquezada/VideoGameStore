@@ -3,6 +3,10 @@ package cl.duoc.gameverso.model;
 public abstract class VideoJuego implements Calculable {
 
     public static final String ESTADO_INICIAL = "Ingresado";
+    public static final int PRECIO_MINIMO = 1000;
+    public static final int PRECIO_MAXIMO = 10000000;
+
+    private static final int NOMBRE_MAXIMO = 100;
 
     private static final String MENSAJE_CODIGO =
             "El código debe tener 3 letras de A a Z y 3 números, por ejemplo ZEL001.";
@@ -30,8 +34,8 @@ public abstract class VideoJuego implements Calculable {
     }
 
     public void setId(int id) {
-        if(id < 0) {
-            throw new IllegalArgumentException("Id no puede ser negativo");
+        if (id < 0) {
+            throw new IllegalArgumentException("El id no puede ser negativo.");
         }
         this.id = id;
     }
@@ -73,10 +77,16 @@ public abstract class VideoJuego implements Calculable {
     }
 
     public void setNombre(String nombre) {
-        if(nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("Nombre no puede estar vacio");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre es obligatorio.");
         }
-        this.nombre = nombre;
+
+        String texto = nombre.trim();
+        if (texto.length() > NOMBRE_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "El nombre no puede superar los " + NOMBRE_MAXIMO + " caracteres.");
+        }
+        this.nombre = texto;
     }
 
     public int getPrecio() {
@@ -84,8 +94,9 @@ public abstract class VideoJuego implements Calculable {
     }
 
     public void setPrecio(int precio) {
-        if(precio <= 0 ) {
-            throw new IllegalArgumentException("Precio debe ser mayor a 0");
+        if (precio < PRECIO_MINIMO || precio > PRECIO_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "El precio debe estar entre $1.000 y $10.000.000.");
         }
         this.precio = precio;
     }
@@ -117,8 +128,8 @@ public abstract class VideoJuego implements Calculable {
     }
 
     public void setPlataforma(Plataforma plataforma) {
-        if(plataforma == null) {
-            throw new IllegalArgumentException("La plataforma es obligatoria");
+        if (plataforma == null) {
+            throw new IllegalArgumentException("La plataforma es obligatoria.");
         }
         this.plataforma = plataforma;
     }
@@ -128,8 +139,8 @@ public abstract class VideoJuego implements Calculable {
     }
 
     public void setCliente(Cliente cliente) {
-        if(cliente == null) {
-            throw new IllegalArgumentException("El cliente es obligatorio");
+        if (cliente == null) {
+            throw new IllegalArgumentException("El cliente es obligatorio.");
         }
         this.cliente = cliente;
     }

@@ -63,7 +63,7 @@
                 <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                 <Label text="Precio:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                <TextField fx:id="txtPrecio" promptText="19990" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <TextField fx:id="txtPrecio" promptText="Entre 1000 y 10000000" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                 <Label text="Plataforma:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                 <ComboBox fx:id="cmbPlataforma" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
@@ -82,6 +82,7 @@
 
                 <Label fx:id="lblDetalle" text="Condición:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
                 <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <ComboBox fx:id="cmbCondicion" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
 
                 <Label fx:id="lblDetalle2" text="Idioma:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
                 <ComboBox fx:id="cmbDetalle2" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8" />

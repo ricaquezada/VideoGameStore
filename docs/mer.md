@@ -55,6 +55,25 @@ erDiagram
 
 Todo registro nuevo empieza en `Ingresado`.
 
+## Validaciones y rangos
+
+| Dato | Regla |
+|---|---|
+| `codigo` | `AAA999`, único e inmutable. |
+| `nombre` | Obligatorio, máximo 100 caracteres. |
+| `precio` | Entre 1.000 y 10.000.000. |
+| `condicion` | `Nuevo` o `Usado`, solo para Físico. |
+| `idioma` | `Español`, `Inglés` o `Multilenguaje`, solo para Físico. |
+| `tamano_descarga` | Entre 0.10 y 500.00 GB, solo para Digital. |
+| `tienda_digital` | Lista cerrada de cinco tiendas, solo para Digital. |
+| `extras` | Obligatorio y no vacío, solo para Coleccionista. |
+| `estado` | `Ingresado`, `Disponible` o `Vendido`. |
+| `cliente.rut` | Obligatorio, máximo 20 caracteres y único. |
+| `cliente.nombre` | Obligatorio, máximo 80 caracteres. |
+| `cliente.correo` | Obligatorio, con arroba y punto, máximo 100 caracteres. |
+
+El modelo rechaza los valores inválidos con un mensaje que indica qué corregir. El script SQL repite estas reglas mediante restricciones `CHECK`.
+
 ## Atributos propios de cada subtipo
 
 | Subtipo | Atributos propios | Cuándo se usan |
@@ -71,4 +90,4 @@ Los atributos que no corresponden al tipo quedan en `NULL`.
 - **2FN:** las claves primarias de `videojuego`, `cliente` y `plataforma` son simples, por lo que no existen dependencias parciales.
 - **3FN:** el nombre de la plataforma y los datos del cliente no se repiten en `videojuego`; se guardan una sola vez en sus tablas y se referencian con claves foráneas. No hay dependencias transitivas.
 
-El script `sql/videogamestore_db.sql` crea exactamente estas tablas, con sus claves primarias, claves foráneas y restricciones `CHECK` de precio, tipo, estado, tamaño de descarga, idioma y tienda.
+El script `sql/videogamestore_db.sql` crea exactamente estas tablas, con sus claves primarias, claves foráneas y restricciones `CHECK` de formato de código, nombre, precio, tipo, estado, condición, tamaño de descarga, idioma, tienda y campos propios de cada subtipo.

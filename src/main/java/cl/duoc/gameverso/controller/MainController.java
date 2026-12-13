@@ -63,6 +63,7 @@ public class MainController {
     @FXML private ComboBox<Cliente> cmbCliente;
     @FXML private ComboBox<String> cmbTipo;
     @FXML private ComboBox<String> cmbEstado;
+    @FXML private ComboBox<String> cmbCondicion;
     @FXML private TextField txtDetalle;
     @FXML private Label lblDetalle;
     @FXML private Label lblDetalle2;
@@ -114,6 +115,8 @@ public class MainController {
                 VideoJuego.ESTADO_INICIAL, "Disponible", "Vendido"));
         cmbEstado.setValue(VideoJuego.ESTADO_INICIAL);
         cmbEstado.setDisable(true);
+
+        cmbCondicion.setItems(FXCollections.observableArrayList("Nuevo", "Usado"));
 
         cmbPlataforma.valueProperty().addListener((obs, anterior, actual) ->
                 Tema.aplicarColorCombo(cmbPlataforma, EstiloPlataforma.colorDe(actual)));
@@ -311,6 +314,7 @@ public class MainController {
         txtNombre.clear();
         txtPrecio.clear();
         txtDetalle.clear();
+        cmbCondicion.setValue(null);
         cmbDetalle2.setValue(null);
         cmbPlataforma.setValue(null);
         cmbCliente.setValue(null);
@@ -424,11 +428,21 @@ public class MainController {
             throw new IllegalArgumentException("El nombre es obligatorio.");
         }
 
+        String textoPrecio = txtPrecio.getText();
+        if (textoPrecio == null || textoPrecio.isBlank()) {
+            throw new IllegalArgumentException("El precio es obligatorio.");
+        }
+
         int precio;
         try {
-            precio = Integer.parseInt(txtPrecio.getText().trim());
+            precio = Integer.parseInt(textoPrecio.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El precio debe ser un número entero, por ejemplo 19990.");
+            throw new IllegalArgumentException(
+                    "El precio debe ser un número entero, por ejemplo 19990.");
+        }
+        if (precio < VideoJuego.PRECIO_MINIMO || precio > VideoJuego.PRECIO_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "El precio debe estar entre $1.000 y $10.000.000.");
         }
 
         Plataforma plataforma = cmbPlataforma.getValue();
@@ -446,32 +460,52 @@ public class MainController {
             throw new IllegalArgumentException("Debes seleccionar el tipo de juego.");
         }
 
-        String detalle = txtDetalle.getText();
-        if (detalle == null || detalle.isBlank()) {
-            throw new IllegalArgumentException("Debes completar el campo " + lblDetalle.getText());
+        if ("Fisico".equals(tipo)) {
+            String condicion = cmbCondicion.getValue();
+            if (condicion == null || condicion.isBlank()) {
+                throw new IllegalArgumentException(
+                        "Debes seleccionar la condición del juego físico: Nuevo o Usado.");
+            }
+
+            String idioma = cmbDetalle2.getValue();
+            if (idioma == null || idioma.isBlank()) {
+                throw new IllegalArgumentException(
+                        "Debes seleccionar el idioma del juego físico.");
+            }
+            return new JuegoFisico(codigo, nombre, precio, plataforma, cliente, condicion, idioma);
         }
 
-        String segundoDato = cmbDetalle2.getValue();
-        if (tipo.equals("Fisico")) {
-            if (segundoDato == null || segundoDato.isBlank()) {
-                throw new IllegalArgumentException("Debes seleccionar el idioma del juego físico.");
+        if ("Digital".equals(tipo)) {
+            String textoDetalle = txtDetalle.getText();
+            if (textoDetalle == null || textoDetalle.isBlank()) {
+                throw new IllegalArgumentException("Debes ingresar el tamaño de descarga.");
             }
-            return new JuegoFisico(codigo, nombre, precio, plataforma, cliente, detalle, segundoDato);
-        }
-        if (tipo.equals("Digital")) {
+
             double tamano;
             try {
-                tamano = Double.parseDouble(detalle.trim());
+                tamano = Double.parseDouble(textoDetalle.trim());
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException(
                         "El tamaño de descarga debe ser un número decimal, por ejemplo 45.5.");
             }
-            if (segundoDato == null || segundoDato.isBlank()) {
+            if (tamano < JuegoDigital.TAMANO_MINIMO || tamano > JuegoDigital.TAMANO_MAXIMO) {
+                throw new IllegalArgumentException(
+                        "El tamaño de descarga debe estar entre 0.1 y 500 GB.");
+            }
+
+            String tienda = cmbDetalle2.getValue();
+            if (tienda == null || tienda.isBlank()) {
                 throw new IllegalArgumentException("Debes seleccionar la tienda digital.");
             }
-            return new JuegoDigital(codigo, nombre, precio, plataforma, cliente, tamano, segundoDato);
+            return new JuegoDigital(codigo, nombre, precio, plataforma, cliente, tamano, tienda);
         }
-        return new JuegoDeColeccion(codigo, nombre, precio, plataforma, cliente, detalle,
+
+        String extras = txtDetalle.getText();
+        if (extras == null || extras.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Debes ingresar los extras del juego de colección.");
+        }
+        return new JuegoDeColeccion(codigo, nombre, precio, plataforma, cliente, extras,
                 chkReservado.isSelected());
     }
 
@@ -499,16 +533,19 @@ public class MainController {
 
         if (juego instanceof JuegoFisico) {
             JuegoFisico fisico = (JuegoFisico) juego;
-            txtDetalle.setText(fisico.getCondicion());
+            cmbCondicion.setValue(fisico.getCondicion());
+            txtDetalle.clear();
             cmbDetalle2.setValue(fisico.getIdioma());
             chkReservado.setSelected(false);
         } else if (juego instanceof JuegoDigital) {
             JuegoDigital digital = (JuegoDigital) juego;
+            cmbCondicion.setValue(null);
             txtDetalle.setText(String.valueOf(digital.getTamannoDescarga()));
             cmbDetalle2.setValue(digital.getTiendaDigital());
             chkReservado.setSelected(false);
         } else {
             JuegoDeColeccion coleccion = (JuegoDeColeccion) juego;
+            cmbCondicion.setValue(null);
             txtDetalle.setText(coleccion.getExtra());
             cmbDetalle2.setValue(null);
             chkReservado.setSelected(coleccion.isReservado());
@@ -516,6 +553,7 @@ public class MainController {
     }
 
     private void actualizarEtiquetaDetalle(String tipo) {
+        boolean esFisico = "Fisico".equals(tipo);
         boolean esColeccionista = "Coleccionista".equals(tipo);
         chkReservado.setDisable(!esColeccionista);
         if (!esColeccionista) {
@@ -523,6 +561,9 @@ public class MainController {
         }
 
         cmbDetalle2.setValue(null);
+        cmbCondicion.setValue(null);
+        txtDetalle.clear();
+        mostrarCondicion(esFisico);
 
         if (tipo == null) {
             lblDetalle.setText("Detalle:");
@@ -533,7 +574,7 @@ public class MainController {
 
         if ("Digital".equals(tipo)) {
             lblDetalle.setText("Tamaño (GB):");
-            txtDetalle.setPromptText("Ej: 45.5");
+            txtDetalle.setPromptText("Entre 0.1 y 500");
             lblDetalle2.setText("Tienda digital:");
             cmbDetalle2.setItems(FXCollections.observableArrayList(
                     "Steam", "Epic Games", "PlayStation Store", "Xbox Store", "Nintendo eShop"));
@@ -550,6 +591,13 @@ public class MainController {
                     "Español", "Inglés", "Multilenguaje"));
             mostrarSegundoDato(true);
         }
+    }
+
+    private void mostrarCondicion(boolean visible) {
+        cmbCondicion.setVisible(visible);
+        cmbCondicion.setManaged(visible);
+        txtDetalle.setVisible(!visible);
+        txtDetalle.setManaged(!visible);
     }
 
     private void mostrarSegundoDato(boolean visible) {

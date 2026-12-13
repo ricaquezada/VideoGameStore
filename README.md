@@ -45,6 +45,27 @@ Los estados, en orden, son:
 
 Todo videojuego nuevo se registra en **Ingresado**. El estado se muestra en la tabla principal y en el detalle, y puede actualizarse al editar el videojuego.
 
+## Validaciones
+
+Los datos se validan en el modelo antes de llegar a la base de datos. Si un valor no cumple, la aplicación muestra un mensaje que indica qué corregir.
+
+| Dato | Validación |
+|---|---|
+| Código | Obligatorio, formato `AAA999` y único. No se puede modificar al editar. |
+| Nombre | Obligatorio, máximo 100 caracteres. |
+| Precio | Entero entre $1.000 y $10.000.000. |
+| Físico: condición | Lista cerrada: `Nuevo` o `Usado`. |
+| Físico: idioma | Lista cerrada: `Español`, `Inglés` o `Multilenguaje`. |
+| Digital: tamaño | Decimal entre 0.1 y 500 GB. |
+| Digital: tienda | Lista cerrada: `Steam`, `Epic Games`, `PlayStation Store`, `Xbox Store` o `Nintendo eShop`. |
+| Coleccionista: extras | Obligatorio, máximo 150 caracteres. |
+| Estado | Lista cerrada: `Ingresado`, `Disponible` o `Vendido`. |
+| Cliente: RUT | Obligatorio, máximo 20 caracteres y único. |
+| Cliente: nombre | Obligatorio, máximo 80 caracteres. |
+| Cliente: correo | Obligatorio, con formato `nombre@correo.cl`, máximo 100 caracteres. |
+
+Las tablas `videojuego` y `cliente` repiten los rangos y las listas con restricciones `CHECK`, para que la base de datos también rechace datos inválidos. Los códigos y RUT duplicados se informan con un mensaje específico.
+
 ## Diseño orientado a objetos
 
 - `VideoJuego` es la clase base abstracta con los datos comunes (código, nombre, precio, plataforma y cliente).

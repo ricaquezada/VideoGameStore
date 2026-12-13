@@ -20,9 +20,19 @@ public class JuegoFisico extends VideoJuego {
 
     public void setCondicion(String condicion) {
         if (condicion == null || condicion.isBlank()) {
-            throw new IllegalArgumentException("La condición no puede estar vacía");
+            throw new IllegalArgumentException(
+                    "La condición es obligatoria: debe ser Nuevo o Usado.");
         }
-        this.condicion = condicion.trim();
+
+        String texto = condicion.trim();
+        switch (texto) {
+            case "Nuevo":
+            case "Usado":
+                this.condicion = texto;
+                break;
+            default:
+                throw new IllegalArgumentException("La condición debe ser Nuevo o Usado.");
+        }
     }
 
     public String getIdioma() {
@@ -31,7 +41,8 @@ public class JuegoFisico extends VideoJuego {
 
     public void setIdioma(String idioma) {
         if (idioma == null || idioma.isBlank()) {
-            throw new IllegalArgumentException("El idioma no puede estar vacío");
+            throw new IllegalArgumentException(
+                    "El idioma es obligatorio: debe ser Español, Inglés o Multilenguaje.");
         }
 
         String texto = idioma.trim();
@@ -43,7 +54,7 @@ public class JuegoFisico extends VideoJuego {
                 break;
             default:
                 throw new IllegalArgumentException(
-                        "El idioma debe ser Español, Inglés o Multilenguaje");
+                        "El idioma debe ser Español, Inglés o Multilenguaje.");
         }
     }
 

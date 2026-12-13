@@ -6,6 +6,10 @@ package cl.duoc.gameverso.model;
  */
 public class Cliente {
 
+    private static final int RUT_MAXIMO = 20;
+    private static final int NOMBRE_MAXIMO = 80;
+    private static final int CORREO_MAXIMO = 100;
+
     private int id;
     private String rut;
     private String nombre;
@@ -44,7 +48,13 @@ public class Cliente {
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El RUT del cliente es obligatorio.");
         }
-        this.rut = rut.trim();
+
+        String texto = rut.trim();
+        if (texto.length() > RUT_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "El RUT no puede superar los " + RUT_MAXIMO + " caracteres.");
+        }
+        this.rut = texto;
     }
 
     public String getNombre() {
@@ -55,7 +65,13 @@ public class Cliente {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
         }
-        this.nombre = nombre.trim();
+
+        String texto = nombre.trim();
+        if (texto.length() > NOMBRE_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "El nombre del cliente no puede superar los " + NOMBRE_MAXIMO + " caracteres.");
+        }
+        this.nombre = texto;
     }
 
     public String getCorreo() {
@@ -66,8 +82,18 @@ public class Cliente {
         if (correo == null || correo.isBlank()) {
             throw new IllegalArgumentException("El correo del cliente es obligatorio.");
         }
+
         String limpio = correo.trim();
-        if (!limpio.contains("@") || !limpio.contains(".")) {
+        if (limpio.length() > CORREO_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "El correo no puede superar los " + CORREO_MAXIMO + " caracteres.");
+        }
+
+        int arroba = limpio.indexOf('@');
+        int ultimoPunto = limpio.lastIndexOf('.');
+        if (arroba <= 0 || arroba != limpio.lastIndexOf('@')
+                || ultimoPunto <= arroba + 1 || ultimoPunto == limpio.length() - 1
+                || limpio.contains(" ")) {
             throw new IllegalArgumentException(
                     "El correo debe tener un formato válido, por ejemplo nombre@correo.cl.");
         }
