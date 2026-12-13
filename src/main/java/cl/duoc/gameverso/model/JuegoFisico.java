@@ -4,10 +4,6 @@ public class JuegoFisico extends VideoJuego {
 
     public static final int costo_envio = 2990;
 
-    private static final String[] IDIOMAS = {
-            "Español", "Inglés", "Multilenguaje"
-    };
-
     private String condicion;
     private String idioma;
 
@@ -39,19 +35,16 @@ public class JuegoFisico extends VideoJuego {
         }
 
         String limpio = idioma.trim();
-        boolean valido = false;
-        for (String opcion : IDIOMAS) {
-            if (opcion.equals(limpio)) {
-                valido = true;
+        switch (limpio) {
+            case "Español":
+            case "Inglés":
+            case "Multilenguaje":
+                this.idioma = limpio;
                 break;
-            }
+            default:
+                throw new IllegalArgumentException(
+                        "El idioma debe ser Español, Inglés o Multilenguaje");
         }
-
-        if (!valido) {
-            throw new IllegalArgumentException(
-                    "El idioma debe ser Español, Inglés o Multilenguaje");
-        }
-        this.idioma = limpio;
     }
 
     @Override

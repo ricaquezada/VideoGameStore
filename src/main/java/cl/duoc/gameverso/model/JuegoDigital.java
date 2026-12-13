@@ -2,10 +2,6 @@ package cl.duoc.gameverso.model;
 
 public class JuegoDigital extends VideoJuego {
 
-    private static final String[] TIENDAS = {
-            "Steam", "Epic Games", "PlayStation Store", "Xbox Store", "Nintendo eShop"
-    };
-
     private double tamannoDescarga;
     private String tiendaDigital;
 
@@ -37,19 +33,18 @@ public class JuegoDigital extends VideoJuego {
         }
 
         String limpio = tiendaDigital.trim();
-        boolean valido = false;
-        for (String opcion : TIENDAS) {
-            if (opcion.equals(limpio)) {
-                valido = true;
+        switch (limpio) {
+            case "Steam":
+            case "Epic Games":
+            case "PlayStation Store":
+            case "Xbox Store":
+            case "Nintendo eShop":
+                this.tiendaDigital = limpio;
                 break;
-            }
+            default:
+                throw new IllegalArgumentException(
+                        "La tienda debe ser Steam, Epic Games, PlayStation Store, Xbox Store o Nintendo eShop");
         }
-
-        if (!valido) {
-            throw new IllegalArgumentException(
-                    "La tienda debe ser Steam, Epic Games, PlayStation Store, Xbox Store o Nintendo eShop");
-        }
-        this.tiendaDigital = limpio;
     }
 
     @Override
