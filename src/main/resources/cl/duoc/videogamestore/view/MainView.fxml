@@ -11,10 +11,10 @@
         <VBox>
             <MenuBar fx:id="menuBar">
                 <Menu text="Archivo">
-                    <MenuItem onAction="#salir" text="Salir" />
+                    <MenuItem fx:id="miSalir" onAction="#salir" text="Salir" />
                 </Menu>
                 <Menu text="Ayuda">
-                    <MenuItem onAction="#abrirAcercaDe" text="Acerca de VideoGameStore" />
+                    <MenuItem fx:id="miAcercaDe" onAction="#abrirAcercaDe" text="Acerca de VideoGameStore" />
                 </Menu>
             </MenuBar>
             <HBox fx:id="barraBusqueda" alignment="CENTER_LEFT" spacing="10">
@@ -25,10 +25,10 @@
                 <TextField fx:id="txtBuscar" promptText="Nombre, código, tipo, plataforma o cliente..." HBox.hgrow="ALWAYS" />
                 <Label text="Tipo:" />
                 <ComboBox fx:id="cmbFiltroTipo" prefWidth="130" />
-                <Button onAction="#agregar" text="Agregar" />
-                <Button onAction="#editar" text="Editar" />
-                <Button onAction="#eliminar" text="Eliminar" />
-                <Button onAction="#abrirDetalle" text="Ver detalle" />
+                <Button fx:id="btnAgregar" onAction="#agregar" text="Agregar" />
+                <Button fx:id="btnEditar" onAction="#editar" text="Editar" />
+                <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar" />
+                <Button fx:id="btnDetalle" onAction="#abrirDetalle" text="Ver detalle" />
             </HBox>
         </VBox>
     </top>

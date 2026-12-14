@@ -21,6 +21,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -60,6 +61,11 @@ public class MainController {
     @FXML private MenuBar menuBar;
     @FXML private HBox barraBusqueda;
     @FXML private Label lblBuscar;
+    @FXML private Button btnEditar;
+    @FXML private Button btnEliminar;
+    @FXML private Button btnDetalle;
+
+    private static final int UNIDADES_POR_JUEGO = 1;
 
     private final VideoJuegoRepository repository = new VideoJuegoRepository(new VideoJuegoDAOImpl());
 
@@ -114,6 +120,13 @@ public class MainController {
 
         filtrados = new FilteredList<>(datos, juego -> true);
         tblJuegos.setItems(filtrados);
+
+        btnEditar.disableProperty().bind(
+                tblJuegos.getSelectionModel().selectedItemProperty().isNull());
+        btnEliminar.disableProperty().bind(
+                tblJuegos.getSelectionModel().selectedItemProperty().isNull());
+        btnDetalle.disableProperty().bind(
+                tblJuegos.getSelectionModel().selectedItemProperty().isNull());
 
         cmbFiltroTipo.setItems(FXCollections.observableArrayList(
                 "Todos", "Fisico", "Digital", "Coleccionista"));
@@ -192,7 +205,7 @@ public class MainController {
     private void actualizarIndicadores() {
         int suma = 0;
         for (VideoJuego juego : datos) {
-            suma += juego.calcularPrecioFinal();
+            suma += juego.calcularPrecioFinal(UNIDADES_POR_JUEGO);
         }
         lblCantidad.setText("Videojuegos: " + datos.size());
         lblTotal.setText("Valor total: " + Formato.pesos(suma));
